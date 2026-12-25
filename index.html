@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>English: 4 недели до экзамена</title>
+<meta name="claude:search" content="Interactive English exam practice in four weekly modules, explained in Russian: vocabulary flashcards and tests, word-in-context tasks, grammar lessons with exercises, reading passages with True/False/Not Given, and mock exams. A study trainer similar to a flashcard and quiz app.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--paper:#f6f4ef;--card:#fff;--ink:#1f2430;--mut:#626a7a;--line:#e3dfd5;--acc:#3552a3;--on:#fff;--ok:#1d7a4c;--okbg:#e4f4ea;--bad:#b3362c;--badbg:#fbe9e6;--soft:#efece4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#14161c;--card:#1d2029;--ink:#eceef3;--mut:#a3aaba;--line:#303443;--on:#10131a;--ok:#6fd3a0;--okbg:#17382a;--bad:#ff9d91;--badbg:#422320;--soft:#272b37;color-scheme:dark}}
+body[data-w="1"]{--acc:#8a4fa8}body[data-w="2"]{--acc:#2c7a57}body[data-w="3"]{--acc:#b4475a}body[data-w="4"]{--acc:#2b6c9e}
+@media (prefers-color-scheme:dark){body{--acc:#9db1f5}body[data-w="1"]{--acc:#d3a0ec}body[data-w="2"]{--acc:#7fd1ab}body[data-w="3"]{--acc:#f29aab}body[data-w="4"]{--acc:#8cc7f2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+h1,h2,h3{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.25;margin:0}
+h1{font-size:30px}h2{font-size:24px}h3{font-size:19px}
+p{margin:10px 0}.mut{color:var(--mut)}.small{font-size:14px}
+a{color:var(--acc)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+.back{display:inline-block;text-decoration:none;margin-bottom:8px;font-weight:600}
+.weeks{display:grid;gap:12px;margin-top:20px}
+.week{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:16px}
+.week .num{grid-row:span 3;font:700 40px/1 Georgia,serif;color:var(--c);align-self:center;min-width:34px;text-align:center}
+.week b{font:700 20px/1.3 Georgia,serif}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--c,var(--acc))}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:var(--paper);z-index:5;scrollbar-width:none}
+.tabs a,.tabs button{flex:0 0 auto;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-size:15px}
+.tabs [aria-current="true"]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+.sub{position:static}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.item{padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts button{text-align:left}
+.opts button[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc);font-weight:600}
+.opts button.ok,.chipgap.ok,input.ok,select.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opts button.bad,.chipgap.bad,input.bad,select.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+input[type=text],select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;max-width:100%}
+input[type=text]{width:100%;margin-top:8px}
+input.inl{width:11em;display:inline-block;margin:2px;padding:3px 8px;border-radius:8px}
+.fb{margin-top:8px;font-size:14.5px;border-radius:10px;padding:8px 12px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb:empty{display:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.score{font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:59px;background:var(--card);padding:8px 0;z-index:3;max-height:32vh;overflow:auto;border-bottom:1px solid var(--line)}
+.bank button{padding:3px 9px;font-size:14px}
+.bank button.used{opacity:.35;text-decoration:line-through}
+.chipgap{display:inline-block;min-width:7em;padding:1px 10px;border-radius:8px;border:1px dashed var(--mut);background:var(--soft);vertical-align:baseline}
+.chipgap.active{border:2px solid var(--acc)}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.formula{font:700 18px/1.4 ui-monospace,Menlo,monospace;color:var(--acc)}
+.tip{border-left:4px solid var(--acc);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.word{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 0;border-top:1px solid var(--line)}
+.word:first-child{border-top:0}
+.word b{font-size:17px}
+.say{padding:4px 10px;font-size:13px;align-self:start}
+.flash{width:100%;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:18px;background:var(--card);border:2px solid var(--acc);margin:14px 0}
+.flash .big{font:700 30px/1.3 Georgia,serif;overflow-wrap:anywhere}
+.passage p{margin:12px 0}.passage .l{font-weight:700;color:var(--acc);margin-right:8px}
+.foot{text-align:center;margin-top:34px}
+@media (max-width:520px){.card{padding:14px 12px}table{font-size:13px}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><noscript>Открой этот файл в браузере (Safari или Chrome) — здесь нужен JavaScript.</noscript>
+<p id="nojs">Если ты видишь только этот текст, значит файл открыт в режиме предпросмотра. Открой его в браузере Chrome или Safari.</p></main>
+<script>
+'use strict';
+const WEEKS=[];
+WEEKS.push({
+id:1, unit:6, emoji:"🪑", name:"Дизайн", ls:"Design with Purpose", rw:"Product Design",
+words:`
+distinguish|v|отличать, различать|to recognize or show a difference|Her bright style distinguishes her from other designers.
+absence|n|отсутствие|the fact that something is not there|The absence of windows made the room dark.
+committed|adj|преданный, приверженный|believing strongly in something and working for it|Our team is committed to quality.
+element|n|элемент, составная часть|a part of something|Light is an important element of the design.
+function|n|функция, назначение|how something is used or works|The function of a chair is to support the body.
+concept|n|концепция, замысел|an idea|The concept for the new library is simple.
+philosophy|n|философия, взгляды|a set of beliefs about something|His design philosophy is "less is more".
+material|n|материал|a substance such as wood, metal or stone|Glass is a popular building material.
+date from|phr v|датироваться, относиться (ко времени)|to have existed since a particular time|These houses date from the 18th century.
+unfamiliar|adj|незнакомый|not known to you|I was unfamiliar with this software.
+adjustment|n|корректировка, небольшое изменение|a small change made to improve something|We made a small adjustment to the plan.
+browse|v|просматривать, листать|to look through text or goods without reading in detail|I like to browse design websites.
+crucial|adj|крайне важный, решающий|very important|Testing is crucial before you sell a product.
+enable|v|давать возможность, позволять|to make it possible for someone to do something|The app enables users to order food quickly.
+guarantee|v|гарантировать|to promise that something will happen|We cannot guarantee success.
+objective|n|цель, задача|a goal or purpose|The main objective is to save time.
+practical|adj|практичный|useful and suitable|A backpack is more practical than a handbag for hiking.
+priority|n|приоритет|the most important thing|Safety is our top priority.
+satisfaction|n|удовлетворение|a happy feeling when something goes well|She felt great satisfaction after finishing the project.
+version|n|версия|a form of something different from earlier forms|The new version of the app is faster.
+availability|n|наличие, доступность|when something can be used or obtained|Check the availability of tickets online.
+automatic|adj|автоматический|working with little or no human control|The museum has automatic doors.
+postpone|v|откладывать, переносить|to delay something until a later date|They had to postpone the launch.
+logical|adj|логичный, разумный|using reason|It was a logical decision.
+multiple|adj|многочисленный, множественный|many; more than one|The tool has multiple uses.
+contribute to|phr v|способствовать, вносить вклад|to help cause something|Good lighting contributes to a pleasant atmosphere.
+initially|adv|изначально, сначала|at the beginning|Initially, people disliked the design.
+conduct|v|проводить (эксперимент, опрос)|to organize and carry out|Engineers conduct many tests.
+flexible|adj|гибкий|able to move, bend or change easily|The new suit is light and flexible.
+approval|n|одобрение, разрешение|official permission|We need approval from the manager.
+command|n|команда, приказ|an order to do something|The dog follows every command.
+mechanical|adj|механический|operated by or related to machines|The clock has a mechanical system.
+motor|n|мотор, двигатель|the part of a machine that makes it move|The fan has a small electric motor.
+signal|n|сигнал, знак|a movement, light or sound that gives information|A red light is a signal to stop.
+effective|adj|эффективный|producing the result you want|Exercise is an effective way to reduce stress.
+praise|v|хвалить|to say that you admire someone or something|The teacher praised her essay.
+reality|n|реальность|the way things really are|Flying cars may become a reality.
+circumstance|n|обстоятельство|a fact or event that affects a situation|Under these circumstances, we should wait.
+`,
+context:[
+{title:"Подбери слово по смыслу — набор A", bank:["absence","committed","concept","function","unfamiliar","date from","enables","guarantee","priority","satisfaction","element","browse"], items:[
+["The ___ of clear signs means that visitors often get lost in the building.","absence"],
+["Our company is ___ to using only recycled paper, even if it costs more.","committed"],
+["The architect explained her ___ for the park: a forest inside the city.","concept"],
+["The main ___ of this button is to turn the camera on and off.","function"],
+["I'm ___ with this program, so could you show me how it works?","unfamiliar"],
+["The oldest buildings in our town ___ the 1600s.","date from"],
+["This software ___ people to design a room without any special training.","enables"],
+["The shop can't ___ that the lamp will arrive before Friday.","guarantee"],
+["Patient safety is the hospital's number one ___.","priority"],
+["He got a lot of ___ from building the table with his own hands.","satisfaction"]
+]},
+{title:"Подбери слово по смыслу — набор B", bank:["availability","automatic","postpone","logical","multiple","initially","conduct","flexible","approval","praised","signal","circumstances"], items:[
+["The lights are ___: they switch on when someone enters the room.","automatic"],
+["Because of the storm, we had to ___ the product launch until next month.","postpone"],
+["If the battery is empty, the ___ step is to charge it first.","logical"],
+["The knife has ___ uses: you can cut, open bottles and even file your nails.","multiple"],
+["___, the team wanted to use metal, but later they chose wood.","initially"],
+["Before selling the toy, the company will ___ several safety tests.","conduct"],
+["Rubber is very ___, so it bends without breaking.","flexible"],
+["You can't start building until you get ___ from the city.","approval"],
+["The judges ___ the student's design for its simplicity.","praised"],
+["Under normal ___, the machine works for ten years.","circumstances"]
+]}
+],
+formText:{title:"Текст: вставь слова в правильной форме", bank:["contribute to","command","motor","effective","reality","mechanical","distinguish","adjustment","crucial","version","material"],
+text:`Robot helpers are no longer just a dream; they are becoming a {reality}. Inside each robot there are several small {motors} that move its arms. The robot can follow simple voice {commands} such as "Stop" or "Bring me water". The first {version} of the robot was slow and heavy, so engineers made a few {adjustments}. Now it is made of a lighter {material}. The robot can also {distinguish} between different faces, which is {crucial} for working in a hospital. Studies show that it is very {effective} in helping older people, and it {contributes to} their independence.`},
+choose:[
+["The museum's new entrance is both beautiful and [practical|initial].","Практичный = useful and suitable."],
+["I like to [browse|conduct] online shops even when I don't want to buy anything.","browse — просматривать без определённой цели."],
+["The meeting was [postponed|praised] because the manager was ill.","postpone = перенести на потом."],
+["The main [objective|circumstance] of the lesson is to learn the past perfect.","objective = цель."],
+["Wood, steel and glass are common building [materials|commands].","materials — материалы."],
+["The phone's [availability|adjustment] in our country is limited: only two shops sell it.","availability = наличие."],
+["A green light is a [signal|version] that you can cross the street.","signal = сигнал."],
+["His explanation was clear and [logical|mechanical], so everyone agreed.","logical = основанный на разуме."]
+],
+grammar:[
+{title:"Past Perfect — предпрошедшее время", theory:`
+<p><b>Зачем?</b> Показать, что одно действие в прошлом произошло <b>раньше</b> другого действия или момента в прошлом.</p>
+<p class="formula">had + V3 (past participle)</p>
+<table><tr><th></th><th>Форма</th><th>Пример</th></tr>
+<tr><td>+</td><td>S + had + V3</td><td>The lecture <b>had started</b> before I arrived.</td></tr>
+<tr><td>−</td><td>S + had not (hadn't) + V3</td><td>I <b>hadn't seen</b> the design before that day.</td></tr>
+<tr><td>?</td><td>Had + S + V3?</td><td><b>Had</b> she <b>finished</b> the model by Friday?</td></tr></table>
+<p><b>Слова-подсказки:</b> before, after, by the time, when, already, just, never … before, by + прошедшая дата (by 1990).</p>
+<div class="tip"><b>Как решить, где какое время:</b> нарисуй линию. Что случилось <u>раньше</u> → Past Perfect. Что случилось <u>позже</u> → Past Simple.<br>
+<i>When I got to the station, the train <b>had left</b>.</i> (поезд ушёл ДО того, как я пришёл — опоздал)<br>
+<i>When I got to the station, the train <b>left</b>.</i> (я пришёл, и ПОТОМ поезд тронулся)</div>
+<p><b>Важно:</b> если порядок и так понятен из слов before/after, можно использовать Past Simple: <i>I ate dinner after I got home.</i></p>
+<p><b>Частые ошибки:</b> ❌ had went → ✅ had gone · ❌ had saw → ✅ had seen · ❌ did not had → ✅ had not had.</p>`,
+ex:[
+["mc","By the time the museum opened, hundreds of people ___ outside.",["had gathered","have gathered","gather"],"Люди собрались ДО открытия → had + V3."],
+["mc","She wasn't surprised by the new chair. She ___ photos of it online.",["had already seen","already sees","has already seen"],"Фото она видела раньше, чем удивилась бы."],
+["mc","When the engineers ___ the problem, they changed the design.",["found","had find","have found"],"Сначала нашли, потом изменили; «изменили» после «нашли» — в when-части Past Simple."],
+["mc","He was nervous because he ___ a presentation before.",["had never given","never gives","has never give"],"never … before + прошлый контекст."],
+["mc","Before 2015, the company ___ only kitchen tools.",["had produced","produces","has been produce"],"Период до момента в прошлом."],
+["mc","___ you ___ the report before the meeting started?",["Had … finished","Did … had finish","Have … finishing"],"Вопрос: Had + S + V3."],
+["type","By the time we arrived, the film ___ (already / start).","had already started","already ставится между had и V3."],
+["type","I couldn't open the door because I ___ (lose) my key.","had lost","Сначала потерял ключ, потом не смог открыть."],
+["type","The designer ___ (test) 40 prototypes before she found the right one.","had tested","Тесты были до находки."],
+["type","When I returned to my hometown, everything ___ (change).","had changed","Изменения произошли до возвращения."],
+["type","He ___ (not / use) a 3-D printer before last week.","had not used|hadn't used","hadn't + V3."],
+["type","After she ___ (finish) the sketch, she showed it to the team.","had finished|finished","Оба варианта верны: after уже показывает порядок."],
+["type","They ___ (never / hear) of user experience design before the course.","had never heard","never между had и V3."]
+]},
+{title:"Speculation — насколько ты уверен", theory:`
+<p>Когда мы <b>предполагаем</b>, выбор модального глагола показывает степень уверенности.</p>
+<table><tr><th>Уверенность</th><th>Модальные</th><th>Фразы</th></tr>
+<tr><td>🟢 Очень высокая</td><td>will, won't, must, can't, couldn't</td><td>There's no doubt (that)… · In all likelihood… · There's no way / chance (that)… · It's very likely / unlikely that…</td></tr>
+<tr><td>🟡 Средняя</td><td>should</td><td>The chances are… · It's possible that… · Perhaps… · There's a chance that…</td></tr>
+<tr><td>🔴 Низкая</td><td>may, might, could</td><td>Maybe…</td></tr></table>
+<p>После модального — <b>инфинитив без to</b>: <i>It <b>might help</b>.</i> (❌ might to help, ❌ might helps)</p>
+<div class="tip"><b>must / can't</b> — логический вывод: <i>She's yawning. She <b>must be</b> tired.</i> · <i>He just ate. He <b>can't be</b> hungry.</i></div>`,
+ex:[
+["mc","I've tested it many times. I'm sure: the new battery ___ last longer.",["will","might","could"],"Говорящий уверен → will."],
+["mc","I don't know yet, but robots ___ replace some nurses one day.",["may","will definitely","can't"],"Не уверен → may."],
+["mc","We followed all the instructions, so the device ___ work. I expect it will.",["should","can't","mustn't"],"Средняя, «по идее должно» → should."],
+["mc","This ___ be a real diamond. It costs only one dollar!",["can't","should","might"],"Уверенное отрицание → can't."],
+["mc","Which sentence shows speculation?",["Future suits could be much lighter.","The suit weighs 55 kilograms.","The astronauts left on Monday."],"could = предположение; остальные — факты."],
+["mc","Which sentence is the MOST certain?",["The new model will be cheaper.","The new model might be cheaper.","The new model should be cheaper."],"will > should > might."],
+["type","There's no ___ that this design will help people. (сомнение)","doubt","There's no doubt that… = несомненно."],
+["type","The ___ are that the price will go down next year. (вероятно)","chances","The chances are that… = скорее всего."],
+["type","In all ___, the launch will be in May.","likelihood|probability","In all likelihood / probability."],
+["type","It's ___ that we will see flying cars this year — I really don't believe it. (un…)","unlikely|improbable","unlikely = маловероятно."]
+]}
+],
+skills:[
+{title:"Signal a result — показываем результат", theory:`
+<p>Фразы: <b>so</b> · <b>That's why…</b> · <b>That's the reason why…</b> · <b>For this reason,…</b> · <b>Because of this,…</b> · <b>As a result,…</b></p>
+<p><i>I like simple design, <b>so</b> my room has very little furniture.</i><br><i>The building was old. <b>As a result,</b> it needed repairs.</i></p>
+<div class="tip"><b>because</b> вводит ПРИЧИНУ, а <b>so / that's why</b> — РЕЗУЛЬТАТ.</div>
+<p><b>Inference</b> (вывод по подсказкам): It seems likely that… · This suggests that… · This probably means that… · This implies that…</p>
+<p><b>Шаги процесса:</b> First → Next → Then → After that → Finally. Время: Two years later · After six months · By the end of the decade.</p>`,
+ex:[
+["mc","The chair was uncomfortable. ___, nobody wanted to buy it.",["As a result","Because","Although"],"Дальше идёт результат."],
+["mc","I hired an architect ___ I wanted to renovate my house.",["because","that's why","as a result"],"Дальше идёт причина."],
+["mc","I don't have much space; ___ I choose furniture that folds.",["that's why","because","because of"],"that's why + результат."],
+["mc","Her car is very old and has no radio. This ___ that it isn't a luxury car.",["suggests","conducts","postpones"],"This suggests that… — вывод."],
+["mc","___, choose a style. Next, write the text. Finally, publish it.",["First","After that","As a result"],"Первый шаг процесса."]
+]},
+{title:"Problem & Solution + auto- + фразовые глаголы", theory:`
+<table><tr><th></th><th>Problem</th><th>Solution</th></tr>
+<tr><td>Существительные</td><td>problem, trouble, downside, challenge, issue, mistake</td><td>solution, answer, remedy, possibility</td></tr>
+<tr><td>Глаголы</td><td>harm, hurt, damage, destroy</td><td>resolve, address, ensure, solve</td></tr>
+<tr><td>Прилагательные</td><td>challenging, problematic, difficult</td><td>improved, effective</td></tr></table>
+<p><b>auto-</b> = «сам»: autonomous (самостоятельный), autopilot, automated, autobiography, autograph, automobile, autofocus.</p>
+<p><b>back up</b> — 1) ехать назад 2) поддержать 3) сделать копию файла.<br><b>stick out</b> — 1) торчать 2) выделяться 3) (stick it out) дотерпеть до конца.<br><b>try out</b> — 1) проверить, работает ли 2) попробовать, понравится ли 3) пройти отбор (try out for a team).</p>`,
+ex:[
+["mc","«Some automatic sinks have difficulty sensing darker skin.» Это…",["Problem","Solution"],"have difficulty = проблема."],
+["mc","«Engineers designed adjustable parts to address these differences.» Это…",["Solution","Problem"],"to address = решить."],
+["mc","The plane was flying on ___.",["autopilot","autograph","autobiography"],"autopilot — самолёт летит сам."],
+["mc","I asked the famous singer for her ___.",["autograph","autofocus","automobile"],"autograph — автограф."],
+["mc","Always ___ your files before you update the computer.",["back up","stick out","try out"],"back up = сделать копию."],
+["mc","With her bright green coat, she really ___ in a crowd.",["sticks out","backs up","tries out"],"stick out = выделяться."],
+["mc","She wants to ___ for the school volleyball team.",["try out","back up","stick out"],"try out for = пройти отбор."]
+]}
+],
+texts:[
+{title:"A Kitchen for Every Hand", paras:[
+"When Marta Lind's grandmother began to have pain in her hands, ordinary kitchen tools became a challenge. Opening a jar or cutting bread was no longer simple. Marta, a design student, decided to do something about it.",
+"At first, she did not draw anything. Instead, she spent two weeks watching her grandmother cook and taking notes. She also interviewed twelve other people who had similar problems. She noticed that most of them avoided thin handles because they had to hold them very tightly.",
+"Marta's first idea was an electric knife with a small motor. It was powerful, but it was also heavy and expensive. After testing it, her grandmother put it away and never used it again. Marta realized that a more complicated product was not always a better one.",
+"Her next version was much simpler: a knife with a thick, soft handle placed above the blade, so that the user could push down using the whole arm. She made more than twenty prototypes from clay and plastic before she was satisfied.",
+"The final set was tested by forty people. Most said it was comfortable, and several who had no hand problems wanted to buy it too. Marta says this did not surprise her. \"When you design for people who find things difficult,\" she explains, \"you often make life easier for everyone.\""
+], tasks:[
+{type:"tfng", q:[
+["Marta started the project because of a family member.","T","Paragraph A: her grandmother began to have pain in her hands."],
+["Marta drew her first design on the first day.","F","Paragraph B: at first she did not draw anything."],
+["Her grandmother used the electric knife every day.","F","Paragraph C: she put it away and never used it again."],
+["The final knife set is sold in many countries.","NG","Текст ничего не говорит о продажах в других странах."],
+["Some people without hand problems liked the product.","T","Paragraph E: several wanted to buy it too."]
+]},
+{type:"mc", q:[
+["What is the main idea of the text?",["Designing for people with difficulties can help everyone.","Electric tools are the best solution for older people.","Design students should cook more often."],"Последняя цитата — главная мысль."],
+["Why did many people avoid thin handles?",["They had to grip them very tightly.","They were too expensive.","They broke easily."],"Paragraph B."],
+["The word «prototypes» in paragraph D means…",["early models used for testing","advertisements","final products in a shop"],"Она делала их из глины и пластика для проверки."]
+]},
+{type:"match", instr:"Подбери заголовок к абзацу", options:["A first attempt that failed","A personal problem","Success for a wider group","Learning by watching","A simpler solution"], q:[["Paragraph A",1],["Paragraph B",3],["Paragraph C",0],["Paragraph D",4],["Paragraph E",2]]}
+]},
+{title:"The Museum App That Visitors Actually Use", paras:[
+"A city museum in the north of Europe had a problem. It had built a mobile app to help visitors find their way, but only three people in a hundred used it. The director asked a team of user experience (UX) designers to find out why.",
+"The team began by sitting in the entrance hall and watching. They saw that many visitors tried the app and closed it within a minute. The app asked them to create an account, choose a password, and read four pages of instructions before showing a map.",
+"The designers' main objective was to remove everything that was not essential. In the new version, the map appears immediately. Users do not need an account. Icons for toilets, the café, and the exit are large and use the same colors as the signs on the walls.",
+"They also made one unusual adjustment. Because the museum's thick walls block the internet signal, the new app works completely offline. Visitors can download it at the door in a few seconds.",
+"Six months later, more than a third of visitors were using the app, and complaints about getting lost had fallen. The director admits that she had initially wanted to add more features, such as games and videos. \"I was wrong,\" she says. \"People did not want more. They wanted less, but better.\""
+], tasks:[
+{type:"tfng", q:[
+["At first, very few visitors used the app.","T","Paragraph A: only three in a hundred."],
+["The old app showed the map as soon as it opened.","F","Paragraph B: сначала аккаунт, пароль и 4 страницы инструкций."],
+["The new app is available in five languages.","NG","Про языки ничего не сказано."],
+["The walls of the museum cause problems with the internet.","T","Paragraph D."],
+["The director wanted a very simple app from the beginning.","F","Paragraph E: initially she wanted more features."]
+]},
+{type:"type", instr:"Дополни, используя НЕ БОЛЕЕ ДВУХ слов из текста", q:[
+["The museum asked a team of ___ to find out why the app was unpopular.","designers|UX designers|experience designers","Paragraph A."],
+["In the new version, users don't need ___.","an account|account","Paragraph C."],
+["The colors of the icons match the ___ on the walls.","signs|the signs","Paragraph C."],
+["The new app works completely ___.","offline","Paragraph D."]
+]},
+{type:"mc", q:[
+["What did the designers do first?",["They observed visitors.","They added games.","They changed the walls."],"Paragraph B: sitting and watching."],
+["What can we infer from the director's words?",["More features do not always mean a better product.","The museum will delete the app.","Visitors love reading instructions."],"«They wanted less, but better»."]
+]}
+]},
+{title:"Clothes That Keep You Cool", paras:[
+"Summers in many cities are becoming hotter, and for people who work outside, this is not just uncomfortable but dangerous. Air conditioning can't follow a street cleaner or a farmer. Could their clothes do the job instead?",
+"Several research teams are working on fabrics that lower body temperature without any electricity. One type of material reflects sunlight. Another has tiny openings that become larger when the wearer sweats, letting more air in, and close again when the skin is dry.",
+"A third approach is surprisingly old. In some desert regions, people have worn loose, long clothes for centuries. The loose shape allows air to move around the body, while the cloth protects the skin from direct sun. Modern designers are now studying these traditional ideas.",
+"There are still challenges. New fabrics are often expensive to produce, and some lose their special qualities after being washed many times. A product that only rich people can afford will not help most of those who need it.",
+"Still, engineers are optimistic. They expect that prices will fall as production grows. In the future, a cooling shirt might be as ordinary as a raincoat is today."
+], tasks:[
+{type:"tfng", q:[
+["Hot weather can be a danger for outdoor workers.","T","Paragraph A."],
+["The new fabrics need batteries to work.","F","Paragraph B: without any electricity."],
+["The openings in one fabric get bigger when a person sweats.","T","Paragraph B."],
+["Traditional desert clothes are usually black.","NG","О цвете не говорится."],
+["All new fabrics stay effective no matter how often you wash them.","F","Paragraph D: some lose their qualities."]
+]},
+{type:"mc", q:[
+["Which sentence is speculation?",["A cooling shirt might be as ordinary as a raincoat.","Summers in many cities are becoming hotter.","One type of material reflects sunlight."],"might = предположение."],
+["Which paragraph describes problems?",["D","B","C"],"There are still challenges…"],
+["What is the engineers' attitude?",["optimistic","angry","uninterested"],"Paragraph E."]
+]},
+{type:"type", instr:"Дополни ОДНИМ словом из текста", q:[
+["Loose clothes allow ___ to move around the body.","air","Paragraph C."],
+["New fabrics are often ___ to produce.","expensive","Paragraph D."],
+["Engineers expect that ___ will fall.","prices","Paragraph E."]
+]}
+]}
+]
+});
+
+WEEKS.push({
+id:2, unit:7, emoji:"🌱", name:"Природа и климат", ls:"Inspired to Protect", rw:"Global Challenges",
+words:`
+conservation|n|охрана природы, сохранение|the protection of something, especially nature|She works in wildlife conservation.
+fatigue|n|усталость, утомление|a strong feeling of tiredness|After the long trip, fatigue hit me.
+get over|phr v|оправиться, преодолеть|to return to normal after an illness or bad situation|It took me a week to get over the flu.
+inspire|v|вдохновлять|to encourage someone to do something|Her story inspired me to volunteer.
+optimistic|adj|оптимистичный|feeling positive about the future|I'm optimistic about the exam.
+paralyzed|adj|парализованный, не способный действовать|unable to move or take action|He was paralyzed with fear.
+passionate|adj|увлечённый, страстный|very enthusiastic about something|She is passionate about animals.
+perceive|v|воспринимать|to think of something in a certain way|People perceive the problem differently.
+pessimistic|adj|пессимистичный|feeling negative about the future|Don't be so pessimistic!
+resource|n|ресурс|a supply of something that can be used|Water is a precious natural resource.
+renewable|adj|возобновляемый|that can be replaced naturally|Wind is a renewable source of energy.
+crisis|n|кризис|a very difficult or dangerous time|The country is facing a water crisis.
+depressing|adj|удручающий, вызывающий уныние|making people feel unhappy|The news was really depressing.
+stand for|phr v|означать (о сокращении)|to be a short form of a name or phrase|What does "UN" stand for?
+deny|v|отрицать|to say something is not true|Few scientists deny climate change.
+run out of|phr v|израсходовать, остаться без|to use all of something|We've run out of paper.
+feature|v|включать, представлять (как важную часть)|to include as an important part|The exhibition features student art.
+discouraged|adj|обескураженный, павший духом|having lost confidence or hope|I felt discouraged after the test.
+give in|phr v|уступить, сдаться|to finally agree to something you did not want|Don't give in to their demands.
+raise|v|собирать (деньги), повышать|to collect money or increase something|They raise money for schools.
+crucial|adj|крайне важный|extremely important|Clean water is crucial for health.
+currently|adv|в настоящее время|at this moment|She is currently studying biology.
+exceptional|adj|исключительный, необычный|much greater than usual|This summer's heat was exceptional.
+focus on|phr v|сосредоточиться на|to pay close attention to|Let's focus on solutions.
+generate|v|вырабатывать, производить|to produce or create|Solar panels generate electricity.
+practical|adj|практичный, реально применимый|useful in the real world|We need practical solutions.
+related to|adj|связанный с|connected with|Many illnesses are related to stress.
+shrink|v|уменьшаться, сжиматься|to get smaller|The glaciers continue to shrink.
+vanish|v|исчезать|to disappear|Many species may vanish.
+worldwide|adv|по всему миру|in all parts of the world|The film was shown worldwide.
+consume|v|потреблять|to use something up|Big cities consume a lot of energy.
+convert|v|преобразовывать|to change something into something else|Panels convert sunlight into power.
+cut down on|phr v|сокращать|to use less of something|We should cut down on plastic.
+emit|v|выделять, выбрасывать|to send out gas, light or heat|Cars emit carbon dioxide.
+exhaust|v|истощать, израсходовать полностью|to use something up completely|We may exhaust our oil supplies.
+invest|v|инвестировать, вкладывать|to put money into something to get a result|The city will invest in buses.
+limited|adj|ограниченный|not large in amount|Our resources are limited.
+major|adj|главный, крупный|very large or important|Pollution is a major problem.
+reduction|n|сокращение, уменьшение|a decrease in size or amount|We saw a reduction in waste.
+regulate|v|регулировать (законом)|to control by rules|Governments regulate emissions.
+`,
+context:[
+{title:"Подбери слово по смыслу — набор A", bank:["conservation","fatigue","get over","inspired","optimistic","paralyzed","passionate","perceive","resources","discouraged","deny","stand for"], items:[
+["After working for twelve hours, she was suffering from ___.","fatigue"],
+["The ___ group protects sea turtles and their eggs.","conservation"],
+["It took him a long time to ___ his illness.","get over"],
+["A documentary about whales ___ me to study marine biology.","inspired"],
+["I'm ___ that we can solve this problem if we work together.","optimistic"],
+["When she heard the loud crash, she felt ___ and couldn't move.","paralyzed"],
+["He's so ___ about birds that he can talk about them for hours.","passionate"],
+["Some people ___ climate change as a distant problem.","perceive"],
+["Forests, water and minerals are natural ___.","resources"],
+["Don't feel ___: one bad grade doesn't mean you will fail.","discouraged"]
+]},
+{title:"Подбери слово по смыслу — набор B", bank:["crucial","currently","generate","shrinking","vanished","cut down on","emit","invest","reduction","regulate","convert","worldwide"], items:[
+["The lake is ___ every year; soon it will be half its old size.","shrinking"],
+["It is ___ that we act now, before it is too late.","crucial"],
+["She ___ works for an environmental organization.","currently"],
+["These wind turbines ___ enough electricity for the whole village.","generate"],
+["The frog hasn't been seen for years; it may have ___ completely.","vanished"],
+["I'm trying to ___ the amount of meat I eat.","cut down on"],
+["Old factories ___ large amounts of smoke into the air.","emit"],
+["The government wants to ___ money in cleaner transport.","invest"],
+["The new law led to a 30% ___ in plastic waste.","reduction"],
+["Some countries ___ how many fish can be caught each year.","regulate"]
+]}
+],
+formText:{title:"Текст: вставь слова в правильной форме", bank:["run out of","raise","feature","renewable","major","exhaust","consume","limited","give in","depressing","focus on"],
+text:`Our school has started a project about energy. Last year we often {ran out of} money for new ideas, so this time students {raised} funds by selling old books. The school magazine {featured} our project on its front page. We {focus on} simple actions. We learned that the supply of oil is {limited}, while the sun and wind are {renewable} sources. If people continue to {consume} so much, we may {exhaust} some resources. Some news about the planet is {depressing}, but we believe that even small steps can make a {major} difference.`},
+choose:[
+["WWF [stands for|gives in] World Wide Fund for Nature.","stand for = расшифровываться."],
+["The company cannot [deny|feature] that its factory pollutes the river.","deny = отрицать."],
+["His parents finally [gave in|got over] and let him keep the dog.","give in = уступить."],
+["The heat this July was [exceptional|practical]: the highest in 100 years.","exceptional = исключительный."],
+["Lung disease is often [related to|run out of] air pollution.","related to = связанный с."],
+["The weather report was so [depressing|passionate] that I stayed in bed.","depressing = удручающий."],
+["Plants [convert|deny] sunlight into energy.","convert = преобразовывать."],
+["We need [practical|paralyzed] solutions that ordinary people can use.","practical = применимые на деле."]
+],
+grammar:[
+{title:"Phrasal Verbs — фразовые глаголы", theory:`
+<p>Фразовый глагол = <b>глагол + частица</b> (away, off, on, out, over…). Значение часто не угадывается по словам.</p>
+<table><tr><th>Глагол</th><th>Значение</th><th>Перевод</th></tr>
+<tr><td>take over</td><td>become responsible for</td><td>взять на себя, возглавить</td></tr>
+<tr><td>think over</td><td>consider</td><td>обдумать</td></tr>
+<tr><td>hand over</td><td>give</td><td>передать, отдать</td></tr>
+<tr><td>talk over</td><td>discuss</td><td>обсудить</td></tr>
+<tr><td>look over</td><td>review, check</td><td>просмотреть, проверить</td></tr>
+<tr><td>get over</td><td>recover from</td><td>оправиться</td></tr>
+<tr><td>put away</td><td>return to its place</td><td>убрать на место</td></tr>
+<tr><td>give away</td><td>give for free</td><td>отдать бесплатно</td></tr>
+<tr><td>throw away</td><td>put in the trash</td><td>выбросить</td></tr>
+<tr><td>take away</td><td>remove</td><td>забрать</td></tr>
+<tr><td>go away</td><td>leave</td><td>уйти, исчезнуть</td></tr>
+<tr><td>turn off</td><td>stop a machine</td><td>выключить</td></tr>
+<tr><td>put off</td><td>postpone</td><td>отложить</td></tr>
+<tr><td>call off</td><td>cancel</td><td>отменить</td></tr>
+<tr><td>laugh off</td><td>treat as not serious</td><td>отшутиться</td></tr>
+<tr><td>rush off</td><td>leave quickly</td><td>умчаться</td></tr></table>
+<div class="tip"><b>Главное правило (separable):</b> у разделяемых глаголов <b>местоимение стоит МЕЖДУ</b> глаголом и частицей.<br>
+✅ think <b>it</b> over · look <b>them</b> over · turn <b>it</b> off &nbsp; ❌ think over it<br>
+С существительным можно оба: <i>turn off the light</i> = <i>turn the light off</i>.</div>
+<p>Неразделяемые: <b>get over</b> (get over it ✅), go away. Фразовые глаголы чаще используются в разговоре, чем в формальном письме.</p>`,
+ex:[
+["mc","Can you ___ my essay before I hand it in?",["look over","take over","call off"],"look over = просмотреть."],
+["mc","The match was ___ because of heavy snow.",["called off","thought over","handed over"],"call off = отменить."],
+["mc","When our manager retired, Aida ___ the department.",["took over","gave away","laughed off"],"take over = взять руководство."],
+["mc","Choose the CORRECT sentence.",["It's an interesting offer. I'll think it over.","I'll think over it.","I'll over think it."],"Местоимение — в середине."],
+["mc","Please ___ your passport to the officer.",["hand over","put off","rush off"],"hand over = передать."],
+["mc","I don't need these clothes; I'll ___.",["give them away","give away them","away give them"],"give + them + away."],
+["type","Замени фразовым глаголом: Let's <u>discuss</u> the plan. → Let's ___ the plan.","talk over","discuss = talk over."],
+["type","Замени: I need to <u>consider</u> your offer. → I need to ___ your offer.","think over","consider = think over."],
+["type","Замени: Don't <u>postpone</u> your homework. → Don't ___ your homework.","put off","postpone = put off."],
+["type","Замени (с местоимением): Please stop the TV. → Please ___ off.","turn it","turn it off."],
+["type","Замени: She <u>recovered from</u> her cold quickly. → She ___ her cold quickly.","got over","прошедшее время: got over."],
+["type","Don't ___ (выбросить) that bottle — recycle it!","throw away","throw away = выбросить."]
+]},
+{title:"Relative Clauses — придаточные с who / which / that", theory:`
+<table><tr><th></th><th>Restrictive (определяющее)</th><th>Nonrestrictive (дополнительное)</th></tr>
+<tr><td>Что даёт</td><td>важную информацию: без неё непонятно, о ком/чём речь</td><td>лишнюю подробность: без неё смысл сохраняется</td></tr>
+<tr><td>Запятые</td><td>❌ без запятых</td><td>✅ с запятыми</td></tr>
+<tr><td>Люди</td><td>who / that</td><td>who</td></tr>
+<tr><td>Вещи</td><td>that (which)</td><td><b>which</b> (НЕ that!)</td></tr></table>
+<p><i>The man <b>who wrote the article</b> is a scientist.</i> (какой именно мужчина?)<br>
+<i>Wind power, <b>which is renewable</b>, is used in China.</i> (просто доп. факт)</p>
+<div class="tip"><b>Тест:</b> вычеркни придаточное. Всё ещё понятно, о ком речь → нужны запятые. С именами собственными (Almaty, Al Gore, my mother) почти всегда запятые.</div>
+<p><b>Как объединить:</b> Farms can spread disease. The farms are near cities. → <i>Farms <b>that are near cities</b> can spread disease.</i></p>`,
+ex:[
+["mc","The scientist ___ discovered this species lives in Kenya.",["who","which","where is"],"Человек → who."],
+["mc","We need energy sources ___ don't pollute the air.",["that","who","what"],"Вещи, без запятых → that."],
+["mc","My city, ___ has two million people, has a lot of traffic.",["which","that","who"],"После запятой that нельзя."],
+["mc","Which sentence is correct?",["Dr. Sato, who studies coral, is giving a talk.","Dr. Sato who studies coral is giving a talk.","Dr. Sato, that studies coral, is giving a talk."],"Имя собственное → запятые + who."],
+["mc","Which sentence has a NONRESTRICTIVE clause?",["Sea levels are rising, which threatens islands.","Companies that dump waste must pay.","I know a woman who plants trees."],"Только здесь запятая и доп. информация."],
+["type","Объедини: Companies had to pay a fine. The companies polluted the lake. → Companies ___ the lake had to pay a fine.","that polluted|who polluted|which polluted","Restrictive: that polluted."],
+["type","Объедини: Beef production uses a lot of water. It causes pollution. → Beef production, ___ a lot of water, causes pollution.","which uses","Nonrestrictive: which + uses."],
+["type","Al Gore, ___ was a U.S. Vice President, made a film about climate change.","who","Человек → who."],
+["type","The panels ___ we installed last year save us money. (вещи, без запятых)","that|which","Здесь that / which — дополнение."]
+]}
+],
+skills:[
+{title:"Appositives — приложения", theory:`
+<p><b>Appositive</b> — существительное или фраза, которая объясняет соседнее существительное. Отделяется запятыми, тире, скобками или двоеточием.</p>
+<p><i>Aida, <b>a young scientist</b>, studies glaciers.</i><br><i>We have one big problem: <b>plastic waste</b>.</i><br><i><b>A renewable source of energy</b>, wind is popular.</i></p>
+<div class="tip">Отличие от relative clause: в appositive нет who/which и нет глагола.</div>
+<p><b>Analogy:</b> <b>simile</b> — с like / as (<i>busy <b>as</b> a bee</i>), <b>metaphor</b> — без них (<i>No man is an island</i>).</p>
+<p><b>Inferring attitude:</b> ищи слова important, terrible, hope, must, should — они показывают отношение автора (срочность, оптимизм, серьёзность).</p>`,
+ex:[
+["mc","«Lake Balkhash, one of the largest lakes in Asia, is shrinking.» Appositive здесь:",["one of the largest lakes in Asia","Lake Balkhash","is shrinking"],"Объясняет, что такое Balkhash."],
+["mc","«The solution is clear: solar energy.» Appositive здесь:",["solar energy","The solution","is clear"],"После двоеточия."],
+["mc","«Her heart is a stone.» Это…",["metaphor","simile","appositive"],"Сравнение без like/as."],
+["mc","«The city is like a machine that never sleeps.» Это…",["simile","metaphor","appositive"],"Есть like."],
+["mc","«We must act now — there is still hope.» Отношение автора:",["urgent but optimistic","hopeless and angry","not interested"],"must + hope."]
+]},
+{title:"Префиксы «не-» и выражения с cut", theory:`
+<table><tr><th>Префикс</th><th>Примеры</th></tr>
+<tr><td>un-</td><td>unlimited, unsustainable, unregulated, unexceptional</td></tr>
+<tr><td>in-</td><td>inexpensive, independent</td></tr>
+<tr><td>il- (перед l)</td><td>illegal, illogical</td></tr>
+<tr><td>ir- (перед r)</td><td>irresponsible, irreplaceable</td></tr>
+<tr><td>im- (перед p, m)</td><td>impractical, impossible</td></tr>
+<tr><td>non-</td><td>non-renewable, nonprofit</td></tr></table>
+<p><b>cut back (on)</b> — сокращать расходы · <b>cut across</b> — затрагивать все группы · <b>cut through</b> — быстро решить проблему · <b>a cut above</b> — лучше других · <b>cut one's losses</b> — выйти из убыточного дела · <b>cut corners</b> — халтурить, экономить на качестве · <b>cut one's teeth</b> — получить первый опыт.</p>`,
+ex:[
+["type","Oil is not renewable. It is ___.","non-renewable|nonrenewable|non renewable","non- + renewable."],
+["type","It is not legal to hunt here. It is ___.","illegal","il- перед l."],
+["type","He is not responsible. He is ___.","irresponsible","ir- перед r."],
+["type","This plan is not practical. It is ___.","impractical","im- перед p."],
+["type","This habit is not sustainable. It is ___.","unsustainable","un-."],
+["mc","The builders ___ to save money, and the roof soon fell in.",["cut corners","cut across","were a cut above"],"Халтурили."],
+["mc","This problem ___ all parts of society, rich and poor.",["cuts across","cuts back","cuts its teeth"],"Затрагивает всех."],
+["mc","She ___ as a volunteer before becoming a director.",["cut her teeth","cut her losses","cut corners"],"Получила первый опыт."]
+]}
+],
+texts:[
+{title:"The Boy Who Collected Batteries", paras:[
+"Daniyar was eleven when he learned that a single used battery can pollute a large area of soil. He looked in his family's kitchen drawer and found fourteen of them. \"I didn't know what to do,\" he remembers. \"You can't just throw them away.\"",
+"There was no collection point in his town, so he decided to make one. He put a plastic box near the school entrance and drew a sign. In the first month, he received only nine batteries. He felt discouraged and almost gave up.",
+"His science teacher suggested that he should tell a story instead of giving numbers. Daniyar made a short video about a fish in the river behind the school. Students who had ignored his sign began to watch, share, and bring batteries from home.",
+"Within a year, the school had collected over six hundred kilograms. A local company agreed to transport them to a recycling plant for free, and three other schools set up their own boxes.",
+"Daniyar, now fifteen, is careful not to exaggerate what he has done. \"One box will not save the planet,\" he says. \"But it changes how people think, and that is where everything starts.\""
+], tasks:[
+{type:"tfng", q:[
+["Daniyar found more than ten used batteries at home.","T","Paragraph A: fourteen."],
+["His town already had several collection points.","F","Paragraph B: there was no collection point."],
+["He received hundreds of batteries in the first month.","F","Paragraph B: only nine."],
+["His science teacher helped him film the video.","NG","Учитель дал совет; про помощь в съёмке не сказано."],
+["A company transports the batteries without payment.","T","Paragraph D: for free."]
+]},
+{type:"mc", q:[
+["What made students become interested?",["a video with a story","a list of numbers","a school rule"],"Paragraph C."],
+["What is Daniyar's attitude in the last paragraph?",["modest but hopeful","proud and boastful","pessimistic"],"Не преувеличивает, но верит в изменения."],
+["«Discouraged» in paragraph B means…",["having lost hope","very excited","extremely busy"],"Он почти сдался."]
+]},
+{type:"order", instr:"Расставь события по порядку", items:["Daniyar found old batteries at home.","He put a box near the school entrance.","His teacher gave him advice.","He made a video about a fish.","Other schools set up boxes."]}
+]},
+{title:"Are We Tired of Caring?", paras:[
+"Every day, our phones bring news of melting ice, burning forests, and vanishing animals. At first, such stories may move us to act. But after a while, many people stop reading them. Researchers sometimes call this \"environmental fatigue\".",
+"Why does it happen? One reason is that the problems seem too large. When people believe that nothing they do will matter, they feel paralyzed. Another reason is distance. A glacier that is shrinking thousands of kilometers away feels less urgent than a bill that must be paid tomorrow.",
+"Fatigue does not mean that people do not care. In fact, it often affects those who care the most. Volunteers who work for years without seeing results are especially likely to feel discouraged.",
+"So what can help? Communication experts suggest focusing on actions that are close and concrete. Planting trees on your own street is easier to imagine than \"saving the forests of the world\". Success stories also matter, because they show that change is possible.",
+"Finally, it helps to act in a group. A person who cleans a beach alone may see only the garbage that remains. Twenty people can see the clean sand, and each other."
+], tasks:[
+{type:"tfng", q:[
+["Some people stop reading environmental news after a while.","T","Paragraph A."],
+["Distant problems usually feel more urgent than personal ones.","F","Paragraph B: наоборот."],
+["Volunteers can suffer from environmental fatigue.","T","Paragraph C."],
+["Young people feel this fatigue more than older people.","NG","Возраст не сравнивается."],
+["Experts advise talking mostly about worldwide disasters.","F","Paragraph D: близкие и конкретные действия."]
+]},
+{type:"match", instr:"Подбери заголовок к абзацу", options:["The strength of working together","What the problem is","Who suffers from it","Possible remedies","Causes of fatigue"], q:[["Paragraph A",1],["Paragraph B",4],["Paragraph C",2],["Paragraph D",3],["Paragraph E",0]]},
+{type:"mc", q:[
+["What is the writer's main purpose?",["to explain a problem and suggest solutions","to sell beach equipment","to argue that nothing can be done"],"Проблема → причины → решения."]
+]}
+]},
+{title:"A Town That Moves Differently", paras:[
+"Ten years ago, the mornings in Verdon, a small town of forty thousand people, were noisy and grey. Almost everyone drove to work, even if the journey was less than two kilometers. The air near the main school was among the dirtiest in the region.",
+"The mayor proposed closing the central street to private cars. Shop owners protested loudly, saying that they would lose customers. Instead of giving in or forcing the change, the town tried it for only three months.",
+"During the trial, buses came every eight minutes and were free for students. The town also added wide bicycle paths. Some drivers complained, but shop owners noticed something unexpected: people on foot stayed longer and spent more.",
+"Today, the central street is permanently car-free. Traffic in the town has fallen by a quarter, and the air near the school is much cleaner. The buses, which now run on electricity, are partly powered by solar panels on the roof of the bus station.",
+"Not every problem is solved. Residents of nearby villages, where buses are rare, still depend on their cars. The town council says that this will be its next priority."
+], tasks:[
+{type:"type", instr:"Дополни, используя НЕ БОЛЕЕ ДВУХ слов или число", q:[
+["Verdon has about ___ people.","forty thousand|40000|40,000|40 000","Paragraph A."],
+["At first, the change was a trial for only ___.","three months|3 months","Paragraph B."],
+["During the trial, buses were free for ___.","students","Paragraph C."],
+["The electric buses get some power from ___.","solar panels","Paragraph D."]
+]},
+{type:"tfng", q:[
+["Shop owners supported the idea from the beginning.","F","Paragraph B: protested loudly."],
+["People who walked spent more money in shops.","T","Paragraph C."],
+["The mayor lost the next election.","NG","Про выборы ничего нет."],
+["Traffic has decreased by 25 percent.","T","a quarter = 25%."],
+["People in nearby villages no longer need cars.","F","Paragraph E."]
+]},
+{type:"mc", q:[
+["In «The buses, which now run on electricity, …» the clause is…",["nonrestrictive","restrictive","an appositive"],"Есть запятые и which."],
+["What will the town focus on next?",["transport for nearby villages","building car parks","closing the school"],"Paragraph E."]
+]}
+]}
+]
+});
+
+WEEKS.push({
+id:3, unit:8, emoji:"💊", name:"Медицина", ls:"Traditional and Modern Medicine", rw:"Medical Innovations",
+words:`
+remedy|n|средство (лечения)|something that makes you feel better|Honey is a popular remedy for a cough.
+symptom|n|симптом|a sign of illness|Fever is a common symptom of flu.
+restore|v|восстанавливать|to return to an earlier condition|Rest will restore your energy.
+poisonous|adj|ядовитый|causing harm if eaten|Some mushrooms are poisonous.
+reproduce|v|воспроизводить|to make a copy of something|Scientists can reproduce the chemical in a lab.
+logical|adj|логичный|reasonable or sensible|That sounds logical.
+predictable|adj|предсказуемый|happening in the same way every time|The results were predictable.
+variable|n|переменная, изменяющийся фактор|something that can change|Weather is a variable we cannot control.
+approval|n|одобрение, разрешение|official agreement or permission|The drug is waiting for government approval.
+drug|n|лекарство, препарат|a medicine|This drug lowers blood pressure.
+addicted|adj|зависимый|unable to stop using or doing something|He is addicted to coffee.
+coincidence|n|совпадение|two things happening at the same time by chance|What a coincidence to meet you here!
+condition|n|заболевание, состояние|an illness or medical problem|She has a heart condition.
+harmless|adj|безвредный|not having any bad effect|This spider is harmless.
+heal|v|заживать, исцелять|to become healthy again|The cut will heal in a week.
+highlight|v|подчёркивать, выделять|to draw attention to something|The report highlights the risks.
+make sense|phr|иметь смысл, быть понятным|to be understandable or logical|This rule doesn't make sense.
+release|v|выделять, высвобождать|to stop holding something inside|The brain releases chemicals.
+relief|n|облегчение|the feeling when something unpleasant stops|It was a relief to finish the exam.
+widely|adv|широко|in many places or by many people|The method is widely used.
+discomfort|n|дискомфорт|a feeling of slight pain|You may feel some discomfort.
+distraction|n|отвлечение, то, что отвлекает|something that stops you focusing|My phone is a big distraction.
+researcher|n|исследователь|a person who studies something carefully|Researchers found a new method.
+surgery|n|операция|when a doctor cuts open the body to treat it|He needed surgery on his knee.
+affect|v|влиять|to cause a change in someone or something|Stress can affect your sleep.
+procedure|n|процедура, медицинское вмешательство|something a doctor does to a patient|It is a simple procedure.
+recovery|n|выздоровление, восстановление|the process of getting well|Recovery takes six weeks.
+remarkable|adj|замечательный, выдающийся|unusual in a good way|She made a remarkable recovery.
+addiction|n|зависимость|a need to keep doing something harmful|Some painkillers can cause addiction.
+version|n|версия, разновидность|one form of something|Download the latest version.
+at risk|phr|в группе риска|in danger of something bad|Smokers are at risk of lung disease.
+combine|v|объединять, сочетать|to put things together|Combine exercise with a good diet.
+constant|adj|постоянный|not stopping|He is in constant pain.
+measure|v|измерять|to find the size or amount of something|The nurse measured my temperature.
+specific|adj|конкретный, определённый|limited to one particular thing|The test looks for a specific protein.
+device|n|устройство|a piece of equipment for a special job|This device counts your steps.
+impressive|adj|впечатляющий|that people admire|The results are impressive.
+indicate|v|указывать, свидетельствовать|to show something|A red light indicates a problem.
+injury|n|травма, повреждение|damage to the body|He had a serious head injury.
+diagnose|v|ставить диагноз|to identify an illness|The doctor diagnosed asthma.
+`,
+context:[
+{title:"Подбери слово по смыслу — набор A", bank:["remedy","symptoms","restore","poisonous","predictable","approval","addicted","coincidence","harmless","relief","heal","variables"], items:[
+["Ginger tea is my grandmother's favorite ___ for a cold.","remedy"],
+["The patient's ___ include a high temperature and a sore throat.","symptoms"],
+["Don't eat those berries — they are ___!","poisonous"],
+["The new medicine needs government ___ before it can be sold.","approval"],
+["After the illness, it took weeks to ___ her strength.","restore"],
+["He can't stop playing games on his phone; he's ___ to them.","addicted"],
+["We were both wearing the same shirt. What a ___!","coincidence"],
+["The snake looks dangerous, but it's actually completely ___.","harmless"],
+["What a ___! The pain has finally stopped.","relief"],
+["A broken bone usually takes about two months to ___.","heal"]
+]},
+{title:"Подбери слово по смыслу — набор B", bank:["surgery","distraction","discomfort","affect","recovery","at risk","combine","measure","device","diagnose","injury","constant"], items:[
+["The doctor said I need ___ to fix my broken wrist.","surgery"],
+["Music can be a helpful ___ when you are at the dentist.","distraction"],
+["The needle may cause a little ___, but it won't really hurt.","discomfort"],
+["Lack of sleep can ___ your memory.","affect"],
+["His ___ after the operation was surprisingly fast.","recovery"],
+["People with high blood pressure are ___ of having a stroke.","at risk"],
+["You can use this tool to ___ your heart rate.","measure"],
+["A fitness tracker is a small ___ that you wear on your wrist.","device"],
+["It is difficult for doctors to ___ this rare disease.","diagnose"],
+["The football player missed the match because of a knee ___.","injury"]
+]}
+],
+formText:{title:"Текст: вставь слова в правильной форме", bank:["researcher","widely","release","highlight","impressive","indicate","specific","condition","symptom","reproduce","drug"],
+text:`Many modern {drugs} come from plants. {Researchers} study a plant to find the {specific} chemical that helps patients. Then they try to {reproduce} it in a laboratory. Some of these medicines are now {widely} used around the world to treat serious {conditions} such as cancer. A recent report {highlights} the importance of protecting forests, because many useful plants have not been studied yet. Early results are very {impressive} and {indicate} that nature still has many secrets.`},
+choose:[
+["It doesn't [make sense|make sure] to take medicine if you aren't ill.","make sense = иметь смысл."],
+["When you laugh, your brain [releases|restores] chemicals that make you feel good.","release = выделять."],
+["The nurse explained the [procedure|coincidence] before we started.","procedure = процедура."],
+["She made a [remarkable|poisonous] recovery and walked after only a week.","remarkable = удивительный."],
+["The pain was [constant|logical]; it didn't stop for a moment.","constant = постоянная."],
+["The doctor will [diagnose|combine] the problem after the blood test.","diagnose = поставить диагноз."],
+["Painkillers can be dangerous because of the risk of [addiction|distraction].","addiction = зависимость."],
+["Results of herbal medicine are not always [predictable|addicted].","predictable = предсказуемые."]
+],
+grammar:[
+{title:"Adverb Clauses: причина и цель", theory:`
+<table><tr><th></th><th>Союзы</th><th>Вопрос</th><th>Пример</th></tr>
+<tr><td><b>Reason</b> (причина)</td><td>because, since</td><td>Почему?</td><td>Many people like herbs <b>because</b> they are natural.</td></tr>
+<tr><td><b>Purpose</b> (цель)</td><td>so that, so</td><td>Зачем? С какой целью?</td><td>Scientists study plants <b>so that</b> they can make new drugs.</td></tr></table>
+<p>Придаточное причины может стоять в начале — тогда после него запятая:<br><i><b>Since</b> aspirin is cheap, many people use it.</i></p>
+<div class="tip"><b>Как отличить:</b> после <b>so that</b> часто идёт <b>can / could / will / would</b> — это цель (ещё не случилось). После <b>because / since</b> — факт.</div>
+<p>⚠️ <b>because</b> + предложение (because I was ill) · <b>because of</b> + существительное (because of my illness).<br>
+⚠️ Не путай: <b>so that</b> (чтобы) и <b>so</b> в значении «поэтому» (I was ill, so I stayed home).<br>
+⚠️ <b>since</b> может значить и «с тех пор» (since 2020), и «так как».</p>`,
+ex:[
+["mc","I eat vegetables ___ they are an important part of a good diet.",["because","so that","because of"],"Причина + предложение."],
+["mc","She exercises every day ___ she can stay healthy.",["so that","since","because of"],"Цель + can."],
+["mc","___ plants are affordable, many people use them as remedies.",["Since","So that","Because of"],"Since = так как."],
+["mc","The match was cancelled ___ his injury.",["because of","because","so that"],"Дальше существительное."],
+["mc","He wrote the instructions clearly ___ patients would understand them.",["so that","since","because of"],"Цель + would."],
+["mc","Which clause shows PURPOSE?",["He took the medicine so that he could sleep.","He took the medicine because he had a cough.","Since he was ill, he took the medicine."],"so that = цель."],
+["type","Doctors wash their hands ___ they don't spread germs. (чтобы, 2 слова)","so that|so","Цель."],
+["type","I stayed at home ___ I had a fever. (потому что)","because|since|as","Причина."],
+["type","Scientists copy the chemical in a lab ___ they can produce more of it.","so that|so","so (that) + can."],
+["type","___ of the side effects, the doctor changed my medicine.","because","Because of + существительное."]
+]},
+{title:"Passive Voice — страдательный залог", theory:`
+<p>Active: кто делает действие. Passive: <b>над кем / чем</b> делают действие.</p>
+<p class="formula">be (в нужном времени) + V3</p>
+<table><tr><th>Время</th><th>Active</th><th>Passive</th></tr>
+<tr><td>Present Simple</td><td>Doctors use it.</td><td>It <b>is used</b>.</td></tr>
+<tr><td>Past Simple</td><td>They removed the pin.</td><td>The pin <b>was removed</b>.</td></tr>
+<tr><td>Present Continuous</td><td>They are testing it.</td><td>It <b>is being tested</b>.</td></tr>
+<tr><td>Present Perfect</td><td>They have found a cure.</td><td>A cure <b>has been found</b>.</td></tr>
+<tr><td>Future</td><td>They will deliver care.</td><td>Care <b>will be delivered</b>.</td></tr>
+<tr><td>Modal</td><td>We can train AI.</td><td>AI <b>can be trained</b>.</td></tr></table>
+<p><b>by</b> показывает, кто сделал: <i>The program was developed <b>by</b> a scientist.</i><br>
+Агента не называют, если он <b>неизвестен</b> или <b>очевиден</b>.</p>
+<div class="tip">❌ The pins was put. ✅ The pins <b>were</b> put. Глаголы без дополнения (happen, fall, arrive) в пассив не ставятся: ❌ It was happened.</div>`,
+ex:[
+["mc","Penicillin ___ by Alexander Fleming.",["was discovered","discovered","was discover"],"Passive, прошлое."],
+["mc","Thousands of patients ___ in this hospital every year.",["are treated","treat","is treated"],"patients (мн.ч.) → are."],
+["mc","A new vaccine ___ right now.",["is being tested","is testing","tests"],"Continuous: is being + V3."],
+["mc","Which sentence is PASSIVE?",["A headset was placed on his head.","He broke several bones.","The process happens in an operating room."],"was + V3."],
+["mc","In the future, robots ___ to do some operations.",["will be used","will use","will be use"],"will be + V3."],
+["mc","My bike ___ last night! I don't know who did it.",["was stolen","stole","has stealing"],"Агент неизвестен."],
+["type","Active → Passive: Someone placed a VR headset on his head. → A VR headset ___ on his head.","was placed","was + placed."],
+["type","Doctors can remove the battery. → The battery ___ by doctors.","can be removed","modal + be + V3."],
+["type","They have developed a new drug. → A new drug ___.","has been developed","has been + V3."],
+["type","Nurses measure blood pressure every morning. → Blood pressure ___ every morning.","is measured","is + V3."],
+["type","They removed the two pins. → The two pins ___.","were removed","pins → were."],
+["type","The capsule ___ (swallow) by the patient, and then it melts. (Present)","is swallowed","is + swallowed."]
+]}
+],
+skills:[
+{title:"Ask for clarification + Claims", theory:`
+<p><b>Попросить объяснить:</b><br>• Could you explain what you mean by…?<br>• I'm not quite clear what you mean by this. Could you go over this again?<br>• I'm not following what you're saying here. Can you help me to understand?<br>• Are you saying that…? (перефразируй)</p>
+<p><b>Filler words</b> (слова-паузы): you know, you see, basically, really, well.</p>
+<p><b>Evaluate claims</b> — спроси: Was research done? How many people? Is there a statistic or expert? Is it always true? Does the speaker say <i>may / suggests</i>? Кто это говорит и хочет ли он что-то продать?</p>
+<p><b>Источники онлайн:</b> purpose, authority, accuracy, currency, coverage. .gov и .edu обычно надёжнее.</p>`,
+ex:[
+["mc","You didn't understand a word. What do you say?",["Could you explain what you mean by «immunity»?","I agree with you completely.","As a result, I'm leaving."],"Просьба объяснить."],
+["mc","Paraphrasing to check understanding:",["Are you saying that colds come from viruses?","You know, basically, well…","That's why I'm here."],"Are you saying that…?"],
+["mc","Which is a filler word?",["basically","diagnose","surgery"],"basically не несёт смысла."],
+["mc","Which source is probably the most reliable about nutrition?",["A .gov health website updated this year","A .com shop selling diet pills","An anonymous comment"],"Официальный и свежий."],
+["mc","«This tea may improve sleep.» Как уверен автор?",["Not very certain","Completely certain","He says it is false"],"may = не доказано."]
+]},
+{title:"Word chunks, синонимы, сокращения, цитаты", theory:`
+<p><b>take</b> part in (участвовать) · take after (быть похожим на родственника) · take up (начать хобби) · take medicine / a rest / turns.<br>
+<b>break</b> down (сломаться) · break up with (расстаться) · break a leg / a record / a rule.</p>
+<p><b>Синонимы:</b> constant = continuous · track = monitor · indicate = show · affect = impact · combine = join.</p>
+<p><b>Сокращения:</b> AI (artificial intelligence), VR (virtual reality), ER (emergency room), ETA (estimated time of arrival), ASAP (as soon as possible), FOMO (fear of missing out), ATM (automated teller machine), PIN (personal identification number).</p>
+<p><b>Цитаты (APA):</b> цитата должна грамматически вписываться в предложение; в скобках — автор, год, абзац: <i>Smith (2017) says "…" (para. 3).</i> Без даты — <b>n.d.</b></p>`,
+ex:[
+["mc","She ___ her mother: they have the same eyes and character.",["takes after","takes up","takes part in"],"take after = быть похожим."],
+["mc","I want to ___ a new hobby, like painting.",["take up","take after","break down"],"take up = начать."],
+["mc","Our car ___ on the way to the hospital.",["broke down","broke up","took up"],"break down = сломаться."],
+["mc","Synonym of «indicate»:",["show","join","hide"],"indicate = show."],
+["mc","Synonym of «constant»:",["continuous","specific","harmless"],"constant = continuous."],
+["type","If it is very urgent, you need it ___ (сокращение).","asap|a.s.a.p","As soon as possible."],
+["type","After a serious accident you go to the ___ (2 буквы).","er","Emergency room."],
+["mc","Which quote fits grammatically? One donor …",["can \"save the lives of eight people\" (para. 6).","can \"saving the lives of eight people\" (para. 6).","can \"saved the lives of eight people\" (para. 6)."],"can + инфинитив."]
+]}
+],
+texts:[
+{title:"Grandmother's Garden", paras:[
+"Behind her small house, Gulnara grows mint, chamomile, garlic, and a dozen other plants. When someone in the village has a cough or an upset stomach, they often visit her before they visit a clinic. \"My mother taught me,\" she says, \"and her mother taught her.\"",
+"Her granddaughter Aliya, a pharmacy student, used to laugh at these remedies. That changed when she learned how many modern medicines were originally based on plants. Now she spends her summers writing down her grandmother's recipes.",
+"Aliya is careful, however. Just because something is natural does not mean it is safe. Some plants are poisonous, and others can change the way a prescribed drug works. The amount of active chemical in a leaf also varies with the soil, the season, and even the time of day when it is picked.",
+"For this reason, Aliya believes that traditional knowledge should be tested, not simply accepted or rejected. She has persuaded her grandmother to ask visitors what other medicines they are taking, and to send anyone with serious symptoms to a doctor.",
+"Gulnara was not pleased at first. \"I have done this for forty years,\" she said. But last winter she sent a neighbor with chest pain straight to hospital. It was a heart problem, and he was treated in time."
+], tasks:[
+{type:"tfng", q:[
+["Gulnara learned about plants at a university.","F","Paragraph A: her mother taught her."],
+["Aliya took her grandmother's remedies seriously from childhood.","F","Paragraph B: used to laugh at them."],
+["The strength of a plant can depend on when it is picked.","T","Paragraph C."],
+["Gulnara sells her herbs at a market.","NG","Про продажу ничего нет."],
+["The neighbor received treatment in time.","T","Paragraph E."]
+]},
+{type:"mc", q:[
+["What is Aliya's opinion of traditional remedies?",["They should be tested carefully.","They are always safe because they are natural.","They are useless."],"Paragraph D."],
+["Why can natural plants be a problem?",["They can be poisonous or change how drugs work.","They are too expensive.","They only grow in winter."],"Paragraph C."],
+["«Persuaded» in paragraph D means…",["convinced","punished","followed"],"Уговорила."]
+]},
+{type:"type", instr:"Дополни, используя НЕ БОЛЕЕ ДВУХ слов из текста", q:[
+["Aliya is a ___ student.","pharmacy","Paragraph B."],
+["Visitors are asked what other ___ they are taking.","medicines","Paragraph D."],
+["People with serious ___ are sent to a doctor.","symptoms","Paragraph D."]
+]}
+]},
+{title:"When Belief Becomes Medicine", paras:[
+"A placebo is a treatment that contains no active medicine, such as a sugar pill. Yet many patients who take one report that they feel better. This surprising reaction is known as the placebo effect.",
+"Researchers have found that the effect is not simply imagination. When people expect relief, the brain can release chemicals that reduce pain. The effect is strongest for symptoms that the brain controls closely, such as pain and fatigue. A placebo cannot mend a broken bone or destroy bacteria.",
+"Details matter. In some studies, two pills worked better than one, and pills described as expensive worked better than cheap ones. A calm doctor who listens carefully can also increase the effect.",
+"Placebos are essential in research. To find out whether a new drug works, scientists give it to one group and a placebo to another. If both groups improve equally, the drug itself is probably not responsible.",
+"Outside research, however, their use raises a difficult question. Is it right for a doctor to give a patient a pill that contains nothing without saying so? Some argue that it helps without causing side effects. Others say that honesty between doctor and patient is more important."
+], tasks:[
+{type:"match", instr:"Подбери заголовок к абзацу", options:["An ethical debate","What a placebo is","Why the small things count","Testing new drugs","What happens in the body"], q:[["Paragraph A",1],["Paragraph B",4],["Paragraph C",2],["Paragraph D",3],["Paragraph E",0]]},
+{type:"tfng", q:[
+["A placebo contains a small amount of real medicine.","F","Paragraph A: no active medicine."],
+["The brain can release pain-reducing chemicals.","T","Paragraph B."],
+["Placebos can repair broken bones.","F","Paragraph B: cannot mend."],
+["Red pills work better than white pills.","NG","О цвете таблеток не сказано."],
+["All doctors agree that placebos should be used in hospitals.","F","Paragraph E: мнения расходятся."]
+]},
+{type:"mc", q:[
+["Why do scientists use two groups?",["to see whether the drug itself causes the improvement","to sell more pills","to make patients compete"],"Paragraph D."],
+["«This surprising reaction is known as…» — это предложение в…",["passive voice","active voice","past perfect"],"is known = be + V3."]
+]}
+]},
+{title:"The Watch That Noticed", paras:[
+"Timur, a 34-year-old bus driver, bought a fitness watch so that he could count his steps. He did not expect it to do anything more. Three months later, at two o'clock in the morning, the watch woke him with a warning: his heart rate was unusually high and irregular.",
+"Timur felt no pain and almost went back to sleep. His wife insisted that he should go to the emergency room. There, doctors diagnosed a heart condition that can cause a stroke if it is not treated.",
+"Stories like this are becoming more common. Wearable devices can now measure heart rate, body temperature, sleep quality, and the level of oxygen in the blood. Because they collect information all day, they may notice changes that a short visit to a doctor would miss.",
+"Doctors warn that the technology is not perfect. A warning can be caused by a loose strap or a cup of strong coffee. Some users become anxious and check their numbers constantly, which does not help their health.",
+"Timur still wears the watch. He says that it did not diagnose him — the doctors did. \"But without it,\" he adds, \"I would never have gone to see them.\""
+], tasks:[
+{type:"order", instr:"Расставь события по порядку", items:["Timur bought a watch to count steps.","The watch woke him with a warning.","His wife told him to go to hospital.","Doctors diagnosed a heart condition.","He continued to wear the watch."]},
+{type:"tfng", q:[
+["Timur bought the watch because he had heart pain.","F","Paragraph A: to count steps."],
+["His wife works as a nurse.","NG","Профессия жены не названа."],
+["Wearable devices can measure sleep quality.","T","Paragraph C."],
+["Every warning from a watch means a serious illness.","F","Paragraph D."],
+["Some users worry too much about their numbers.","T","Paragraph D."]
+]},
+{type:"type", instr:"Дополни ОДНИМ словом из текста", q:[
+["The condition can cause a ___ if it is not treated.","stroke","Paragraph B."],
+["A loose ___ can cause a false warning.","strap","Paragraph D."],
+["Timur says the ___ diagnosed him, not the watch.","doctors","Paragraph E."]
+]}
+]}
+]
+});
+
+WEEKS.push({
+id:4, unit:10, emoji:"🏔️", name:"Эмоции и выживание", ls:"Feelings & Emotions", rw:"Survival Instinct",
+words:`
+reaction|n|реакция|how someone behaves as a result of a situation|What was her reaction to the news?
+express|v|выражать|to show or tell an opinion or emotion|Children express their feelings openly.
+offensive|adj|оскорбительный|making someone feel hurt or angry|That joke was offensive.
+evident|adj|очевидный|clear|It was evident that he was tired.
+universal|adj|универсальный, всеобщий|true of all people in all places|A smile is universal.
+facial expression|n|выражение лица|the look on your face that shows feelings|His facial expression showed surprise.
+reflect|v|отражать|to represent or show something|The grade doesn't reflect her ability.
+address|v|рассматривать, заниматься (вопросом)|to focus on a question or problem|The article addresses stress among students.
+occur|v|происходить, случаться|to happen or exist|The accident occurred at night.
+background|n|фон, предыстория|the conditions behind an event|Let me give you some background.
+secure|adj|защищённый, уверенный, в безопасности|safe|She feels secure at home.
+significant|adj|значительный, важный|important, meaningful|There was a significant change.
+processed food|n|обработанные (промышленные) продукты|food changed and packaged for sale|Try to eat less processed food.
+reduction|n|снижение, уменьшение|becoming less or smaller|A reduction in sleep makes you irritable.
+anxiety|n|тревога|a feeling of worry or fear|Exams cause me anxiety.
+mental health|n|психическое здоровье|a person's emotional well-being|Exercise is good for mental health.
+boost|v|повышать, усиливать|to make something better or stronger|Fruit can boost your energy.
+depression|n|депрессия|a condition of deep sadness|He was treated for depression.
+stimulate|v|стимулировать|to make something more active|Color can stimulate the brain.
+appetite|n|аппетит|the desire for food|I lost my appetite.
+descend|v|спускаться|to go down|They began to descend the mountain.
+recall|v|вспоминать|to remember|I can't recall his name.
+sensation|n|ощущение|a feeling|I had a strange sensation of falling.
+terrifying|adj|ужасающий|extremely frightening|The storm was terrifying.
+task|n|задача, задание|a job to be done|Our first task was to find water.
+gear|n|снаряжение|equipment for an activity|Check your climbing gear.
+fate|n|судьба|what happens, beyond your control|Their decision determined their fate.
+summit|n|вершина|the top of a mountain|We reached the summit at noon.
+slope|n|склон|a surface at an angle|The slope was covered in snow.
+expedition|n|экспедиция|a trip made for a special purpose|She joined an expedition to the Arctic.
+assistance|n|помощь|help|Do you need any assistance?
+panic|n|паника|sudden strong fear|Panic leads to bad decisions.
+civilization|n|цивилизация|places where people live in organized society|After a week we returned to civilization.
+priority|n|первоочередная задача|the thing that comes first|Finding shelter was our priority.
+crisis|n|кризис, чрезвычайная ситуация|a very difficult time|Stay calm in a crisis.
+shelter|n|укрытие|a place that protects from weather or danger|We found shelter in a cave.
+evacuate|v|эвакуировать(ся)|to leave a dangerous place|People had to evacuate their homes.
+supplies|n|запасы, припасы|things like food and medicine that you need|We have supplies for a week.
+in the midst|phr|посреди, в разгар|in the middle of|She stayed calm in the midst of the chaos.
+tough|adj|трудный, суровый|difficult|It was a tough journey.
+`,
+context:[
+{title:"Подбери слово по смыслу — набор A", bank:["reaction","express","offensive","universal","reflect","occurred","anxiety","appetite","boost","secure","evident","stimulate"], items:[
+["I was surprised by his ___ to the news: he just laughed.","reaction"],
+["Some people find it difficult to ___ their feelings.","express"],
+["Please don't say that; it's very ___ to people from that country.","offensive"],
+["Happiness is a ___ emotion: people everywhere feel it.","universal"],
+["These test results don't ___ how hard she studied.","reflect"],
+["The earthquake ___ early in the morning.","occurred"],
+["Before the interview, I felt a lot of ___ and couldn't sleep.","anxiety"],
+["When I'm stressed, I lose my ___ and skip meals.","appetite"],
+["A short walk can ___ your energy and improve your mood.","boost"],
+["It was ___ from her smile that she had passed.","evident"]
+]},
+{title:"Подбери слово по смыслу — набор B", bank:["descend","recall","terrifying","gear","summit","assistance","panic","shelter","evacuate","supplies","slope","fate"], items:[
+["After reaching the top, the climbers started to ___ before dark.","descend"],
+["I can't ___ where I put my keys.","recall"],
+["Being alone in the forest at night was ___.","terrifying"],
+["Don't forget your climbing ___: ropes, boots and a helmet.","gear"],
+["From the ___ of the mountain, you can see the whole valley.","summit"],
+["The injured man shouted for ___.","assistance"],
+["Stay calm. ___ will only make the situation worse.","panic"],
+["It started to rain heavily, so we looked for ___.","shelter"],
+["Because of the fire, the police told us to ___ the building.","evacuate"],
+["We packed enough food and medical ___ for ten days.","supplies"]
+]}
+],
+formText:{title:"Текст: вставь слова в правильной форме", bank:["expedition","task","tough","in the midst","priority","sensation","significant","address","background","depression","slope"],
+text:`Last spring, Aisha joined a mountain {expedition} for the first time. Her first {task} was to carry water to the camp. The path was steep and the {slopes} were covered in ice. It was a {tough} day. {In the midst} of a snowstorm, she had a strange {sensation} in her fingers: she couldn't feel them. The guide said that getting warm was now their {priority}. After this trip, Aisha noticed a {significant} change in herself: she was calmer and more confident.`},
+choose:[
+["The article [addresses|descends] the question of stress among students.","address a question = рассматривать вопрос."],
+["Eating too much [processed food|facial expression] can affect your mood.","processed food — промышленные продукты."],
+["Talking to a friend is good for your [mental health|expedition].","mental health = психическое здоровье."],
+["He felt [secure|offensive] because he knew the rope was strong.","secure = в безопасности."],
+["A [reduction|reaction] in sleep can make you angry.","reduction = уменьшение."],
+["After two days in the forest, we saw a road — a sign of [civilization|fate].","civilization."],
+["To understand the story, you need some [background|appetite] information.","background information = предыстория."],
+["[Depression|Sensation] is more than feeling sad for one day.","depression."]
+],
+grammar:[
+{title:"Used to / Would / Be used to", theory:`
+<p><b>used to + V</b> и <b>would + V</b> — о том, что было в прошлом регулярно, а теперь <b>нет</b>.</p>
+<table><tr><th></th><th>Повторяющиеся действия</th><th>Состояния (be, have, like, know, live)</th></tr>
+<tr><td>used to</td><td>✅ I used to play outside.</td><td>✅ She used to have long hair.</td></tr>
+<tr><td>would</td><td>✅ I would play outside.</td><td>❌ <s>She would have long hair.</s></td></tr></table>
+<p><b>Отрицание и вопрос — без -d:</b> I didn't <b>use</b> to like fish. · Did you <b>use</b> to live here?</p>
+<div class="tip"><b>Не путай!</b><br>
+<b>used to + V</b> — раньше делал: <i>I <u>used to drive</u> at night.</i><br>
+<b>be used to + V-ing / noun</b> — привык: <i>I<u>'m used to driving</u> at night.</i><br>
+<b>get used to + V-ing / noun</b> — привыкать: <i>You'll get used to the noise.</i></div>`,
+ex:[
+["mc","When I was a child, I ___ afraid of dogs.",["used to be","would be","am used to be"],"Состояние → только used to."],
+["mc","Every summer, my grandfather ___ us stories by the fire.",["would tell","would told","used to telling"],"Повторяющееся действие."],
+["mc","___ you ___ live in a village?",["Did … use to","Did … used to","Were … use to"],"В вопросе без -d."],
+["mc","She moved to London a year ago. Now she is used to ___ in the rain.",["walking","walk","walked"],"be used to + V-ing."],
+["mc","Which sentence is WRONG?",["I would have a red bicycle.","I used to have a red bicycle.","I would ride my bicycle every day."],"have — состояние, would нельзя."],
+["mc","It was hard at first, but now I ___ getting up early.",["am used to","used to","would"],"+ getting → be used to."],
+["type","People ___ (used to / write) letters. Now they send messages.","used to write","used to + V."],
+["type","I ___ (not / use to) like coffee, but now I love it.","did not use to|didn't use to","После didn't — use без d."],
+["type","When we were kids, we ___ (would / play) in the yard for hours.","would play","would + V."],
+["type","He isn't used to ___ (wake) up at 5 a.m.","waking","be used to + V-ing."]
+]},
+{title:"Past forms — времена для рассказа", theory:`
+<table><tr><th>Время</th><th>Форма</th><th>Когда</th><th>Пример</th></tr>
+<tr><td>Past Simple</td><td>V2 / -ed</td><td>одно событие, цепочка событий</td><td>The team <b>started</b> the climb.</td></tr>
+<tr><td>Past Continuous</td><td>was/were + V-ing</td><td>процесс в прошлом, фон</td><td>The snow <b>was falling</b>.</td></tr>
+<tr><td>Past Perfect</td><td>had + V3</td><td>случилось раньше другого</td><td>He <b>had climbed</b> it before.</td></tr>
+<tr><td>Past Perfect Continuous</td><td>had been + V-ing</td><td>длилось какое-то время ДО момента в прошлом</td><td>She <b>had been waiting</b> for two hours when they arrived.</td></tr></table>
+<div class="tip"><b>when / while:</b> длинное действие — Continuous, короткое, что его прервало — Simple.<br><i>While we <b>were walking</b>, it <b>started</b> to rain.</i></div>
+<p><b>Слова времени для рассказа:</b> before, after, earlier, later, meanwhile, during, suddenly, eventually, after a while, as soon as.</p>`,
+ex:[
+["mc","While they ___ down the slope, an avalanche hit.",["were climbing","climbed","had climb"],"Процесс → Past Continuous."],
+["mc","By the time help arrived, we ___ there for six hours.",["had been waiting","were wait","have been waiting"],"Длилось до момента в прошлом."],
+["mc","She got up, packed her bag and ___ the camp.",["left","was leaving","had left"],"Цепочка событий → Past Simple."],
+["mc","They were shocked to find a man who ___ under the sea for two days.",["had survived","survives","was survive"],"Раньше, чем нашли."],
+["mc","At 8 p.m. yesterday, the climbers ___ in their tent.",["were sitting","had sat","sit"],"Действие в процессе в конкретный момент."],
+["mc","His legs hurt because he ___ all day.",["had been walking","is walking","walks"],"Длительное действие с результатом в прошлом."],
+["type","I ___ (cook) when the lights went out.","was cooking","Прерванный процесс."],
+["type","The climbers ___ (reach) the summit at 6 p.m.","reached","Одно событие."],
+["type","Before that day, she ___ (never / see) snow.","had never seen","Past Perfect."],
+["type","They ___ (walk) for three hours when they finally found water.","had been walking","had been + V-ing."],
+["type","The divers ___ (search) the ship when they heard a noise.","were searching","Процесс + прерывание."]
+]}
+],
+skills:[
+{title:"Adverbial phrases и образный язык", theory:`
+<p><b>Adverbial phrase</b> — группа слов (без подлежащего и глагола-сказуемого), отвечающая на вопрос:</p>
+<table><tr><th>when (когда)</th><td>during the summer, on August 16, fifteen minutes later</td></tr>
+<tr><th>where (где)</th><td>on the north side of the mountain, below them</td></tr>
+<tr><th>how (как)</th><td>with ice axes, with a surge of energy, painfully slowly</td></tr>
+<tr><th>why (зачем)</th><td>to establish the route, to put up a tent (= in order to)</td></tr></table>
+<p><b>Figurative language</b> — не буквальный смысл: <i>the weather was like a gift</i> (долгожданная удача), <i>to stand in someone's way</i> (мешать).</p>
+<p><b>Refer to experts:</b> I read an article by… He/She said… I agree/disagree because… · I listened to a lecture about… I think he/she was right/wrong because…</p>
+<p><b>Consequences:</b> If you…, you will… · When/Whenever… · lead to · result in.</p>`,
+ex:[
+["mc","«We stopped <u>to drink some water</u>.» Фраза отвечает на…",["why","when","where"],"Цель = in order to."],
+["mc","«They fixed the tent <u>with ice axes</u>.»",["how","why","when"],"Способ."],
+["mc","«<u>By evening</u>, everyone was exhausted.»",["when","how","where"],"Время."],
+["mc","«The camp was <u>near a frozen lake</u>.»",["where","why","how"],"Место."],
+["mc","«The mountain had stolen the lives of her friends.» Это значит:",["Her friends died on the mountain.","The mountain is a thief.","Her friends moved to the mountain."],"Образное выражение."],
+["mc","Poor sleep can ___ health problems.",["lead to","result of","because"],"lead to = приводить к."]
+]},
+{title:"Выражения со stay и суффиксы -ance / -tion", theory:`
+<p><b>stay</b> safe / calm / together / home / inside / informed (быть в курсе) / still (не двигаться) / there · stay with a friend · stay up late.</p>
+<table><tr><th>Глагол → существительное</th></tr>
+<tr><td>assist → assist<b>ance</b> · appear → appear<b>ance</b> · perform → perform<b>ance</b> · disappear → disappear<b>ance</b></td></tr>
+<tr><td>evacuate → evacua<b>tion</b> · civilize → civiliza<b>tion</b> · celebrate → celebra<b>tion</b> · frustrate → frustra<b>tion</b></td></tr></table>`,
+ex:[
+["type","Don't move. You need to stay ___.","still","stay still."],
+["type","Listen to the radio so you can stay ___ about the situation.","informed","stay informed."],
+["type","Don't panic. Try to stay ___.","calm","stay calm."],
+["type","assist → (noun) ___","assistance","-ance."],
+["type","evacuate → (noun) ___","evacuation","-tion."],
+["type","disappear → (noun) ___","disappearance","-ance."],
+["type","frustrate → (noun) ___","frustration","-tion."],
+["mc","After the climb, we had a big ___.",["celebration","celebrate","celebrated"],"После a big — существительное."],
+["mc","We had to ___ our house after the flood.",["evacuate","evacuation","evacuating"],"had to + глагол."]
+]}
+],
+texts:[
+{title:"What Color Is Your Classroom?", paras:[
+"Most students never think about the color of their classroom walls. Yet color is part of the environment in which they spend thousands of hours. Can it really affect how they feel and learn?",
+"Researchers generally agree that color has some influence on mood. Bright reds and oranges tend to make people more alert, while pale blues and greens are often described as calming. For this reason, many medical centers choose soft colors for their waiting rooms.",
+"The effect on learning is less clear. In one school, students said that they felt more relaxed in a green room, but their test scores did not change. Other studies have produced different results, possibly because light, noise, and temperature are difficult to separate from color.",
+"Culture and personal experience also matter. White may suggest cleanliness to one person and sadness to another. A color that reminds you of your childhood bedroom may make you feel secure, even if it has the opposite effect on your classmate.",
+"Designers therefore advise against looking for one perfect color. A better idea is to use calm colors on most walls, add a few bright details, and ask the students themselves what they prefer."
+], tasks:[
+{type:"tfng", q:[
+["Red and orange usually make people feel more alert.","T","Paragraph B."],
+["Test scores improved greatly in the green room.","F","Paragraph C: did not change."],
+["Blue is the most popular color among students.","NG","Про популярность не сказано."],
+["It is difficult to study color separately from noise and light.","T","Paragraph C."],
+["White means the same thing to everyone.","F","Paragraph D."]
+]},
+{type:"mc", q:[
+["What is the main idea?",["Color can affect mood, but there is no single perfect color.","All classrooms should be painted green.","Color has no effect at all."],"Абзацы B–E."],
+["Why do medical centers use soft colors?",["to help people stay calm","to save money","to make patients hungry"],"Paragraph B: calming."],
+["«Alert» in paragraph B means…",["awake and attentive","sleepy","angry"],"Бодрый, внимательный."]
+]},
+{type:"match", instr:"Подбери заголовок к абзацу", options:["Practical advice","A question","Color and mood","It depends on the person","Unclear results for learning"], q:[["Paragraph A",1],["Paragraph B",2],["Paragraph C",4],["Paragraph D",3],["Paragraph E",0]]}
+]},
+{title:"A Night Above the Valley", paras:[
+"Sanzhar had walked in the mountains near his home dozens of times, so he did not take his hiking gear seriously that October afternoon. He carried half a bottle of water, a light jacket, and a phone. He told no one where he was going.",
+"On the way down, clouds covered the slope. In the fog, he followed what he thought was the path, but it was only an animal track. By the time he realized his mistake, it was nearly dark and his phone battery had died.",
+"His first reaction was panic. He started to run downhill, slipped, and hurt his ankle. The pain forced him to stop and think. He recalled something his uncle used to say: a lost person who keeps moving is harder to find.",
+"Sanzhar found a large rock that protected him from the wind. He sat on his backpack to keep away from the cold ground and put his legs inside it later, when the temperature fell. He stayed awake by singing every song he knew.",
+"At sunrise, he heard voices. His mother had called the rescue service when he did not come home. \"The night was terrifying,\" he says, \"but the biggest mistake happened before it. I should have told someone my plan.\""
+], tasks:[
+{type:"order", instr:"Расставь события по порядку", items:["Sanzhar left without telling anyone.","Clouds covered the slope.","His phone battery died.","He hurt his ankle while running.","He found shelter behind a rock.","Rescuers found him in the morning."]},
+{type:"tfng", q:[
+["Sanzhar knew the mountains quite well.","T","Paragraph A: dozens of times."],
+["He took a tent with him.","F","Paragraph A: только вода, куртка, телефон."],
+["He broke his leg.","F","Paragraph C: hurt his ankle."],
+["His uncle was a professional rescuer.","NG","Профессия дяди не названа."],
+["His mother asked for help.","T","Paragraph E."]
+]},
+{type:"mc", q:[
+["What did he do after he stopped panicking?",["He stayed in one place and protected himself.","He continued walking all night.","He climbed to the summit."],"Paragraphs C–D."],
+["What lesson does Sanzhar draw?",["Tell someone your plan before you leave.","Never walk in October.","Sing when you are hungry."],"Последнее предложение."],
+["«To keep away from the cold ground» — adverbial phrase of…",["purpose (why)","time (when)","place (where)"],"Зачем сел на рюкзак."]
+]}
+]},
+{title:"Ready Before the Storm", paras:[
+"When the river near their town flooded two years ago, the Orlov family had less than twenty minutes to leave. They took a television remote control and a bag of old photographs, but forgot their grandfather's heart medicine.",
+"Like many people, they had never made an emergency plan. Experts say this is the most common mistake. In a crisis, the brain is under great stress, and simple tasks, such as remembering where the documents are, become surprisingly difficult.",
+"A good plan answers a few questions. Where will the family meet if they are separated? Which phone numbers should everyone know by heart? Who will help neighbors who cannot move easily?",
+"The next step is a bag kept near the door. It should contain water, food that does not need cooking, a flashlight, a battery radio, copies of important documents, and any necessary medicine. Needs come first; wants, such as game consoles, can wait.",
+"Finally, practice. The Orlovs now have a short drill every spring. Their youngest daughter, who is seven, is responsible for checking the batteries. \"She takes it very seriously,\" her father says. \"And she is not frightened, because she knows what to do.\""
+], tasks:[
+{type:"type", instr:"Дополни, используя НЕ БОЛЕЕ ДВУХ слов или число", q:[
+["The family had less than ___ minutes to leave.","twenty|20","Paragraph A."],
+["They forgot the grandfather's ___.","heart medicine|medicine","Paragraph A."],
+["The emergency bag should be kept near ___.","the door|door","Paragraph D."],
+["The youngest daughter checks the ___.","batteries","Paragraph E."]
+]},
+{type:"tfng", q:[
+["The Orlovs had a plan before the flood.","F","Paragraph B."],
+["Stress can make simple tasks harder.","T","Paragraph B."],
+["The family's house was destroyed.","NG","О судьбе дома не сказано."],
+["The emergency bag should include food that needs cooking.","F","Paragraph D: does not need cooking."],
+["The family practices once a year in spring.","T","Paragraph E."]
+]},
+{type:"mc", q:[
+["Which item is a «want», not a «need»?",["a game console","medicine","water"],"Paragraph D."],
+["Why is the daughter not frightened?",["She knows what to do.","She has never seen rain.","She isn't in the plan."],"Paragraph E."]
+]}
+]}
+]
+});
+
+const $app=document.getElementById('app');
+const LETTERS='ABCDEFGH';
+
+/* ---------- data prep ---------- */
+for(const w of WEEKS){
+  w.list=w.words.trim().split('\n').map(l=>{const [en,pos,ru,def,ex]=l.split('|');return{en,pos,ru,def,ex}});
+}
+const ALL=WEEKS.flatMap(w=>w.list);
+
+/* ---------- helpers ---------- */
+function el(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  for(const k in attrs||{}){const v=attrs[k];if(v==null||v===false)continue;
+    if(k==='class')e.className=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}
+  for(const c of kids.flat()){if(c!=null&&c!==false)e.append(c)}
+  return e;
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const store={
+  get(k,d){try{const v=localStorage.getItem('eng4w.'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('eng4w.'+k,JSON.stringify(v))}catch(e){}}
+};
+let scores=store.get('scores',{});
+let known=new Set(store.get('known',[]));
+function norm(s){
+  return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'cannot').replace(/n't\b/g,' not')
+    .replace(/[.,!?;:"«»]/g,' ').replace(/\s+/g,' ').trim();
+}
+const matches=(val,answers)=>answers.some(a=>norm(a)===norm(val));
+function say(text){
+  if(!('speechSynthesis'in window))return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}
+}
+const sayBtn=t=>'speechSynthesis'in window?el('button',{class:'say',type:'button','aria-label':'Произнести '+t,onclick:e=>{e.stopPropagation();say(t)}},'▶ слушать'):null;
+
+/* ---------- items: each returns {node, check()->bool} ---------- */
+function feedback(fb,good,right,why){
+  fb.className='fb '+(good?'ok':'bad');
+  fb.textContent=(good?'Верно! ':'Правильно: '+right+'. ')+(why||'');
+}
+function choiceItem(q,options,right,why){
+  let sel=null,done=false;
+  const fb=el('div',{class:'fb','aria-live':'polite'});
+  const btns=options.map(o=>el('button',{type:'button','aria-pressed':'false',onclick:()=>{if(done)return;sel=o;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o))}},o));
+  btns.forEach((b,i)=>b.dataset.v=options[i]);
+  return{node:el('div',{class:'item'},el('div',{},q),el('div',{class:'opts'},btns),fb),
+    check(){done=true;const good=sel===right;btns.forEach(b=>{if(b.dataset.v===right)b.classList.add('ok');else if(b.dataset.v===sel)b.classList.add('bad')});feedback(fb,good,right,why);return good}};
+}
+function typeItem(q,answers,why){
+  const fb=el('div',{class:'fb','aria-live':'polite'});
+  const inp=el('input',{type:'text',autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:'false','aria-label':'Ваш ответ',placeholder:'Напиши ответ'});
+  return{node:el('div',{class:'item'},el('div',{html:q}),inp,fb),
+    check(){const good=matches(inp.value,answers);inp.readOnly=true;inp.className=good?'ok':'bad';feedback(fb,good,answers[0],why);return good}};
+}
+function selectItem(label,options,right,why){
+  const fb=el('div',{class:'fb','aria-live':'polite'});
+  const s=el('select',{'aria-label':label},el('option',{value:''},'— выбери —'),options.map(o=>el('option',{value:o},o)));
+  return{node:el('div',{class:'item'},el('div',{},label),el('div',{class:'opts'},s),fb),
+    check(){const good=s.value===right;s.disabled=true;s.className=good?'ok':'bad';feedback(fb,good,right,why);return good}};
+}
+
+/* ---------- blocks ---------- */
+function actions(id,onCheck,onReset){
+  const score=el('span',{class:'score','aria-live':'polite'});
+  const best=el('span',{class:'mut small'},id&&scores[id]!=null?'Лучший результат: '+scores[id]+'%':'');
+  const check=el('button',{type:'button',class:'primary',onclick:()=>{
+    const [r,n]=onCheck();const pct=Math.round(r/n*100);
+    score.textContent=r+' из '+n+(pct===100?' — отлично!':pct>=80?' — хорошо!':' — повтори и попробуй ещё');
+    check.disabled=true;
+    if(id){scores[id]=Math.max(scores[id]||0,pct);store.set('scores',scores);best.textContent='Лучший результат: '+scores[id]+'%'}
+  }},'Проверить');
+  const again=el('button',{type:'button',onclick:onReset},'Заново');
+  return el('div',{class:'actions'},check,again,score,best);
+}
+/* build() must return {nodes:[], items:[{check}]} */
+function block(id,title,intro,build){
+  const box=el('section',{class:'card'});
+  function draw(){
+    const {nodes,items}=build();
+    box.replaceChildren(el('h3',{},title),intro?el('p',{class:'mut small'},intro):'',...nodes,
+      actions(id,()=>[items.filter(i=>i.check()).length,items.length],draw));
+  }
+  draw();return box;
+}
+const listBlock=(id,title,intro,make)=>block(id,title,intro,()=>{const items=make();return{items,nodes:items.map(i=>i.node)}});
+
+/* word bank: tap a gap, then tap a word */
+function bankBlock(id,set){
+  return block(id,set.title,'Нажми на пропуск, затем на слово. Два слова лишние. Чтобы убрать слово — нажми на него в предложении.',()=>{
+    const rows=shuffle(set.items),gaps=[];let active=0;
+    const bank=shuffle(set.bank).map(word=>el('button',{type:'button',onclick:()=>put(word)},word));
+    const paint=()=>{
+      gaps.forEach((g,i)=>{g.b.textContent=g.val||'…';g.b.classList.toggle('active',i===active&&!g.done)});
+      bank.forEach(b=>b.classList.toggle('used',gaps.some(g=>g.val===b.textContent)));
+    };
+    function put(word){
+      if(!gaps[active]||gaps[active].done)return;
+      gaps.forEach(g=>{if(g.val===word)g.val=''});
+      gaps[active].val=word;
+      const next=gaps.findIndex(g=>!g.val);if(next>=0)active=next;
+      paint();
+    }
+    const nodes=rows.map(([text,ans],i)=>{
+      const b=el('button',{type:'button',class:'chipgap','aria-label':'Пропуск '+(i+1),onclick:()=>{const g=gaps[i];if(g.done)return;if(g.val)g.val='';active=i;paint()}});
+      const fb=el('div',{class:'fb'});
+      gaps.push({b,val:'',done:false,check(){this.done=true;const good=this.val===ans;b.classList.remove('active');b.classList.add(good?'ok':'bad');if(!good)feedback(fb,false,ans);return good}});
+      const [pre,post]=text.split('___');
+      return el('div',{class:'item'},(i+1)+'. ',pre,b,post,fb);
+    });
+    paint();
+    return{items:gaps,nodes:[el('div',{class:'bank'},bank),...nodes]};
+  });
+}
+/* paragraph: type the right form */
+function formTextBlock(id,t){
+  return block(id,t.title,'Впиши слова из списка в нужной форме (множественное число, прошедшее время и т. д.). Не все слова нужны.',()=>{
+    const items=[];const p=el('p',{style:'line-height:2.4'});
+    t.text.split(/\{([^}]+)\}/).forEach((part,i)=>{
+      if(i%2===0){p.append(part);return}
+      const n=items.length+1;
+      const inp=el('input',{type:'text',class:'inl',autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:'false','aria-label':'Пропуск '+n,placeholder:'('+n+')'});
+      const fix=el('b',{class:'small'});
+      p.append(inp,fix);
+      items.push({check(){const good=matches(inp.value,[part]);inp.readOnly=true;inp.classList.add(good?'ok':'bad');if(!good)fix.textContent=' → '+part+' ';return good}});
+    });
+    return{items,nodes:[el('p',{},el('b',{},'Слова: '),shuffle(t.bank).join(' · ')),p]};
+  });
+}
+function chooseBlock(id,list){
+  return listBlock(id,'Выбери правильное слово','',()=>shuffle(list).map(([s,why])=>{
+    const m=s.match(/\[([^|\]]+)\|([^\]]+)\]/);
+    return choiceItem(s.replace(m[0],'______'),shuffle([m[1],m[2]]),m[1],why);
+  }));
+}
+function defBlock(id,w){
+  return listBlock(id,'Сопоставь слово с определением','Каждый раз выпадают новые 8 слов.',()=>{
+    const pick=shuffle(w.list).slice(0,8),opts=shuffle(pick.map(x=>x.en));
+    return pick.map(x=>selectItem(x.def,opts,x.en,x.en+' — '+x.ru));
+  });
+}
+function exItems(ex){
+  return ex.map(e=>e[0]==='mc'?choiceItem(e[1],shuffle(e[2]),e[2][0],e[3]):typeItem(e[1],e[2].split('|'),e[3]));
+}
+function taskBlock(id,task,n){
+  if(task.type==='tfng')return listBlock(id,n+'. True / False / Not Given','T — в тексте так и есть · F — в тексте наоборот · NG — в тексте об этом нет.',
+    ()=>task.q.map(([s,a,why])=>choiceItem(s,['True','False','Not Given'],{T:'True',F:'False',NG:'Not Given'}[a],why)));
+  if(task.type==='mc')return listBlock(id,n+'. Выбери правильный ответ','',()=>task.q.map(([q,o,why])=>choiceItem(q,shuffle(o),o[0],why)));
+  if(task.type==='type')return listBlock(id,n+'. Complete the sentences',task.instr,()=>task.q.map(([q,a,why])=>typeItem(q,a.split('|'),why)));
+  if(task.type==='match')return listBlock(id,n+'. Matching',task.instr,()=>{const opts=shuffle(task.options);return task.q.map(([l,i])=>selectItem(l,opts,task.options[i]))});
+  return listBlock(id,n+'. Порядок событий',task.instr,()=>{
+    const nums=task.items.map((_,i)=>String(i+1));
+    return shuffle(task.items.map((s,i)=>[s,String(i+1)])).map(([s,a])=>selectItem(s,nums,a));
+  });
+}
+
+/* ---------- vocabulary tab ---------- */
+function vocabView(w,root){
+  const modes=[['list','Список'],['cards','Карточки'],['test','Тест перевода'],['spell','Напиши слово']];
+  const body=el('div');
+  const bar=el('div',{class:'tabs sub'},modes.map(([k,n])=>el('button',{type:'button',onclick:()=>show(k)},n)));
+  function show(k){
+    [...bar.children].forEach((b,i)=>b.setAttribute('aria-current',modes[i][0]===k));
+    store.set('vmode',k);
+    body.replaceChildren(({list:wordList,cards,test:vocabTest,spell})[k](w));
+  }
+  root.append(bar,body);show(store.get('vmode','list'));
+}
+function wordList(w){
+  const rows=el('div',{class:'card'});
+  const draw=q=>{
+    q=q.toLowerCase();
+    rows.replaceChildren(...w.list.filter(x=>(x.en+' '+x.ru).toLowerCase().includes(q)).map(x=>
+      el('div',{class:'word'},el('div',{},el('b',{},x.en),' ',el('span',{class:'mut small'},x.pos),known.has(x.en)?el('span',{class:'small'},' ✓'):''),sayBtn(x.en),
+        el('div',{style:'grid-column:1/-1'},x.ru),el('div',{class:'mut small',style:'grid-column:1/-1'},x.def+' — ',el('i',{},x.ex)))));
+  };
+  draw('');
+  return el('div',{},el('input',{type:'text',placeholder:'Поиск слова ('+w.list.length+' слов)','aria-label':'Поиск слова',oninput:e=>draw(e.target.value)}),rows);
+}
+function cards(w){
+  const root=el('div');let dir=store.get('dir','en'),onlyNew=false,deck=[],i=0,flipped=false;
+  const start=()=>{deck=shuffle(w.list.filter(x=>!onlyNew||!known.has(x.en)));i=0;flipped=false;draw()};
+  function mark(v){const x=deck[i];v?known.add(x.en):known.delete(x.en);store.set('known',[...known]);i++;flipped=false;draw()}
+  function draw(){
+    const learned=w.list.filter(x=>known.has(x.en)).length;
+    const top=el('div',{class:'actions'},
+      el('button',{type:'button',onclick:()=>{dir=dir==='en'?'ru':'en';store.set('dir',dir);flipped=false;draw()}},dir==='en'?'English → Русский':'Русский → English'),
+      el('button',{type:'button','aria-pressed':String(onlyNew),onclick:()=>{onlyNew=!onlyNew;start()}},onlyNew?'Только невыученные: вкл':'Только невыученные: выкл'),
+      el('span',{class:'mut small'},'Выучено '+learned+' из '+w.list.length));
+    if(i>=deck.length){root.replaceChildren(top,el('div',{class:'flash'},el('div',{class:'big'},deck.length?'Колода закончилась!':'Все слова выучены!'),el('p',{},el('button',{type:'button',class:'primary',onclick:start},'Ещё раз'))));return}
+    const x=deck[i];
+    const front=dir==='en'?x.en:x.ru;
+    const card=el('button',{type:'button',class:'flash',onclick:()=>{flipped=!flipped;draw()}},
+      el('span',{class:'mut small'},(i+1)+' / '+deck.length),
+      el('span',{class:'big'},flipped?(dir==='en'?x.ru:x.en):front),
+      flipped?el('span',{},x.def):el('span',{class:'mut small'},'нажми, чтобы перевернуть'),
+      flipped?el('i',{class:'mut'},x.ex):'');
+    root.replaceChildren(top,card,el('div',{class:'actions'},
+      el('button',{type:'button',onclick:()=>mark(false)},'Ещё учить'),
+      el('button',{type:'button',class:'primary',onclick:()=>mark(true)},'Знаю'),sayBtn(x.en)));
+  }
+  start();return root;
+}
+function options4(x,pool,key){
+  const others=shuffle([...new Set(pool.filter(y=>y.en!==x.en&&y[key]!==x[key]).map(y=>y[key]))]).slice(0,3);
+  return shuffle([x[key],...others]);
+}
+function vocabMC(x,pool,toRu){
+  return toRu?choiceItem(x.en,options4(x,pool,'ru'),x.ru,x.def):choiceItem(x.ru,options4(x,pool,'en'),x.en,x.def);
+}
+function vocabTest(w){
+  return el('div',{},
+    listBlock('w'+w.id+'.test.en','English → Русский','10 случайных слов. «Заново» даст новые.',()=>shuffle(w.list).slice(0,10).map(x=>vocabMC(x,w.list,true))),
+    listBlock('w'+w.id+'.test.ru','Русский → English','',()=>shuffle(w.list).slice(0,10).map(x=>vocabMC(x,w.list,false))));
+}
+function spell(w){
+  return listBlock('w'+w.id+'.spell','Напиши по-английски','Первая буква дана в скобках.',()=>shuffle(w.list).slice(0,10).map(x=>{
+    const same=w.list.filter(y=>y.ru===x.ru).map(y=>y.en);
+    return typeItem(x.ru+' <span class="mut small">('+x.en[0]+'…, '+x.pos+') — '+x.def+'</span>',[x.en,...same],x.ex);
+  }));
+}
+
+/* ---------- tabs ---------- */
+const TABS=[['words','Слова'],['tasks','Задания'],['grammar','Грамматика'],['skills','Навыки'],['reading','Reading'],['exam','Мини-экзамен']];
+function topicView(w,root,key){
+  w[key].forEach((t,i)=>{
+    const id='w'+w.id+'.'+key+'.'+i;
+    root.append(el('section',{class:'card'},el('h2',{},t.title),el('div',{class:'tablebox',html:t.theory})),
+      listBlock(id,'Практика: '+t.title,'',()=>exItems(t.ex)));
+  });
+}
+const VIEWS={
+  words:vocabView,
+  tasks(w,root){
+    const p='w'+w.id;
+    root.append(bankBlock(p+'.ctx.0',w.context[0]),bankBlock(p+'.ctx.1',w.context[1]),formTextBlock(p+'.form',w.formText),chooseBlock(p+'.choose',w.choose),defBlock(p+'.def',w));
+  },
+  grammar(w,root){topicView(w,root,'grammar')},
+  skills(w,root){topicView(w,root,'skills')},
+  reading(w,root){
+    const body=el('div');
+    const bar=el('div',{class:'tabs sub'},w.texts.map((t,i)=>el('button',{type:'button',onclick:()=>show(i)},'Текст '+(i+1))));
+    function show(i){
+      [...bar.children].forEach((b,j)=>b.setAttribute('aria-current',i===j));
+      const t=w.texts[i];
+      body.replaceChildren(el('article',{class:'card passage'},el('h2',{},t.title),t.paras.map((s,k)=>el('p',{},el('span',{class:'l'},LETTERS[k]),s))),
+        ...t.tasks.map((task,n)=>taskBlock('w'+w.id+'.read.'+i+'.'+n,task,n+1)));
+    }
+    root.append(bar,body);show(0);
+  },
+  exam(w,root){exam([w],'w'+w.id,root)}
+};
+function exam(weeks,p,root){
+  const words=weeks.flatMap(w=>w.list);
+  const ex=weeks.flatMap(w=>[...w.grammar,...w.skills].flatMap(t=>t.ex));
+  root.append(
+    el('p',{class:'mut'},'Вопросы каждый раз новые. Пройди все четыре части без подсказок.'),
+    listBlock(p+'.exam.vocab','Part 1. Vocabulary','',()=>shuffle(words).slice(0,12).map((x,i)=>vocabMC(x,words,i%2===0))),
+    listBlock(p+'.exam.sent','Part 2. Words in context','Выбери слово по смыслу.',()=>{
+      const sets=weeks.flatMap(w=>w.context);
+      return shuffle(sets.flatMap(s=>s.items.map(it=>[s,it]))).slice(0,8).map(([s,[text,ans]])=>
+        choiceItem(text,shuffle([ans,...shuffle(s.bank.filter(b=>b!==ans)).slice(0,3)]),ans));
+    }),
+    listBlock(p+'.exam.gram','Part 3. Grammar & skills','',()=>exItems(shuffle(ex).slice(0,12))),
+    listBlock(p+'.exam.read','Part 4. Reading: True / False / Not Given','Прочитай текст и ответь.',()=>{
+      const t=shuffle(weeks.flatMap(w=>w.texts).filter(t=>t.tasks.some(k=>k.type==='tfng')))[0];
+      const passage=el('div',{class:'passage'},el('h3',{},t.title),t.paras.map((s,k)=>el('p',{},el('span',{class:'l'},LETTERS[k]),s)));
+      const items=t.tasks.find(k=>k.type==='tfng').q.map(([s,a,why])=>choiceItem(s,['True','False','Not Given'],{T:'True',F:'False',NG:'Not Given'}[a],why));
+      items[0]={node:el('div',{},passage,items[0].node),check:items[0].check};
+      return items;
+    }));
+}
+
+/* ---------- progress & routing ---------- */
+function blockIds(w){
+  const p='w'+w.id;
+  return [p+'.test.en',p+'.test.ru',p+'.spell',p+'.ctx.0',p+'.ctx.1',p+'.form',p+'.choose',p+'.def',
+    ...w.grammar.map((_,i)=>p+'.grammar.'+i),...w.skills.map((_,i)=>p+'.skills.'+i),
+    ...w.texts.flatMap((t,i)=>t.tasks.map((_,n)=>p+'.read.'+i+'.'+n))];
+}
+function home(){
+  const colors=['#8a4fa8','#2c7a57','#b4475a','#2b6c9e'];
+  document.body.dataset.w='';
+  $app.replaceChildren(
+    el('h1',{},'Готовимся к экзамену по английскому'),
+    el('p',{class:'mut'},'Четыре недели — четыре модуля. В каждом: слова, задания на смысл, грамматика с объяснением, навыки и три текста. Задание считается освоенным, когда набрано 80% и больше.'),
+    el('nav',{class:'weeks'},WEEKS.map((w,i)=>{
+      const ids=blockIds(w),done=ids.filter(id=>(scores[id]||0)>=80).length;
+      return el('a',{class:'week',href:'#w'+w.id+'-words',style:'--c:'+colors[i]},
+        el('span',{class:'num'},String(w.id)),el('b',{},'Неделя '+w.id+': '+w.name),
+        el('span',{class:'mut small'},'Unit '+w.unit+' · '+w.ls+' · '+w.rw),
+        el('span',{},el('div',{class:'bar'},el('i',{style:'width:'+Math.round(done/ids.length*100)+'%'})),el('span',{class:'mut small'},'освоено '+done+' из '+ids.length+' заданий')));
+    })),
+    el('p',{class:'actions'},el('a',{href:'#exam'},el('b',{},'Большой экзамен по всем 4 неделям →'))),
+    el('p',{class:'mut small'},'Совет на каждую неделю: сначала карточки, потом задания и грамматика, в конце — тексты и мини-экзамен.'),
+    el('p',{class:'foot'},'Ты справишься. Удачи на экзамене! 💛'));
+}
+function route(){
+  const h=location.hash.slice(1);
+  const m=h.match(/^w([1-4])-(\w+)$/);
+  if(m&&VIEWS[m[2]]){
+    const w=WEEKS[m[1]-1];
+    const same=document.body.dataset.w===m[1];
+    document.body.dataset.w=m[1];
+    const root=el('div');
+    const tabs=el('nav',{class:'tabs'},TABS.map(([k,n])=>el('a',{href:'#w'+w.id+'-'+k,'aria-current':String(k===m[2])},n)));
+    $app.replaceChildren(el('a',{class:'back',href:'#home'},'← Все недели'),el('h1',{},'Неделя '+w.id+': '+w.name),el('p',{class:'mut small'},'Unit '+w.unit+' · '+w.ls+' · '+w.rw),tabs,root);
+    VIEWS[m[2]](w,root);
+    const cur=tabs.querySelector('[aria-current="true"]');
+    tabs.scrollLeft=cur.offsetLeft-tabs.clientWidth/2+cur.clientWidth/2;
+    if(!same)scrollTo(0,0);else if(tabs.getBoundingClientRect().top<=0)scrollTo(0,root.offsetTop-70);
+  }else if(h==='exam'){
+    document.body.dataset.w='';
+    const root=el('div');
+    $app.replaceChildren(el('a',{class:'back',href:'#home'},'← Все недели'),el('h1',{},'Большой экзамен'),root);
+    exam(WEEKS,'all',root);scrollTo(0,0);
+  }else{home();scrollTo(0,0)}
+}
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
